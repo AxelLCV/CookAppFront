@@ -1,25 +1,33 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { BookOpen, ChefHat, Refrigerator, Calendar, ShoppingCart, Plus, Heart } from 'lucide-react';
+import {
+  BookOpenIcon,
+  ChefHatIcon,
+  CookingPotIcon,
+  CalendarIcon,
+  ShoppingCartIcon,
+  PlusIcon,
+  HeartIcon,
+} from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { ROUTES } from '@/config/routes';
 import './TabBar.css';
 
 const TABS = [
-  { to: ROUTES.RECIPES, icon: BookOpen, labelKey: 'tabBar.recipes' },
-  { to: ROUTES.MY_RECIPES, icon: ChefHat, labelKey: 'tabBar.myRecipes' },
-  { to: ROUTES.PLANNER, icon: Calendar, labelKey: 'tabBar.planner' },
-  { to: ROUTES.KITCHEN, icon: Refrigerator, labelKey: 'tabBar.Kitchen' },
-  { to: ROUTES.SHOPPING_LIST, icon: ShoppingCart, labelKey: 'tabBar.ShoppingList' },
+  { to: ROUTES.RECIPES, icon: BookOpenIcon, labelKey: 'tabBar.recipes' },
+  { to: ROUTES.MY_RECIPES, icon: ChefHatIcon, labelKey: 'tabBar.myRecipes' },
+  { to: ROUTES.PLANNER, icon: CalendarIcon, labelKey: 'tabBar.planner' },
+  { to: ROUTES.KITCHEN, icon: CookingPotIcon, labelKey: 'tabBar.Kitchen' },
+  { to: ROUTES.SHOPPING_LIST, icon: ShoppingCartIcon, labelKey: 'tabBar.ShoppingList' },
 ] as const;
 
 // Le bouton flottant change de destination selon la page en cours.
 // Ajoute une entrée ici à chaque fois qu'une nouvelle page a besoin de sa propre action rapide.
 const EXTRA_BUTTON_BY_PAGE = [
-  { whenOn: ROUTES.RECIPES, icon: Heart, to: ROUTES.FAVORITES, labelKey: 'tabBar.favorites' },
-  { whenOn: ROUTES.MY_RECIPES, icon: Plus, to: ROUTES.RECIPE_NEW, labelKey: 'tabBar.recipeNew' },
-  { whenOn: ROUTES.PLANNER, icon: Plus, to: ROUTES.NEW_PROMPT, labelKey: 'tabBar.newPrompt' },
-  { whenOn: ROUTES.KITCHEN, icon: Plus, to: ROUTES.ADD_INGREDIENTS, labelKey: 'tabBar.addIngredients' },
-  { whenOn: ROUTES.SHOPPING_LIST, icon: Plus, to: ROUTES.ADD_ELEMENTS, labelKey: 'tabBar.addElements' },
+  { whenOn: ROUTES.RECIPES, icon: HeartIcon, to: ROUTES.FAVORITES, labelKey: 'tabBar.favorites' },
+  { whenOn: ROUTES.MY_RECIPES, icon: PlusIcon, to: ROUTES.RECIPE_NEW, labelKey: 'tabBar.recipeNew' },
+  { whenOn: ROUTES.PLANNER, icon: PlusIcon, to: ROUTES.NEW_PROMPT, labelKey: 'tabBar.newPrompt' },
+  { whenOn: ROUTES.KITCHEN, icon: PlusIcon, to: ROUTES.ADD_INGREDIENTS, labelKey: 'tabBar.addIngredients' },
+  { whenOn: ROUTES.SHOPPING_LIST, icon: PlusIcon, to: ROUTES.ADD_ELEMENTS, labelKey: 'tabBar.addElements' },
 ] as const;
 const DEFAULT_EXTRA_BUTTON = EXTRA_BUTTON_BY_PAGE[0];
 
@@ -39,29 +47,21 @@ export function TabBar() {
             key={to}
             to={to}
             end={to === ROUTES.RECIPES}
+            aria-label={t(labelKey)}
             className={({ isActive }) =>
               `tab-bar-item${isActive ? ' tab-bar-item-active' : ''}${to === ROUTES.PLANNER ? ' tab-bar-item-fab' : ''}`
             }
           >
-            {to === ROUTES.PLANNER ? (
+            {({ isActive }) =>
               <>
-                <span className="tab-bar-fab-spacer" aria-hidden="true" />
-                <span className="tab-bar-fab-circle">
-                  <Icon size={28} strokeWidth={2} />
-                </span>
-                <span className="tab-bar-label">{t(labelKey)}</span>
+                <Icon size={28} weight={isActive ? 'fill' : 'regular'} />
               </>
-            ) : (
-              <>
-                <Icon size={22} strokeWidth={2} />
-                <span className="tab-bar-label">{t(labelKey)}</span>
-              </>
-            )}
+            }
           </NavLink>
         ))}
       </nav>
       <NavLink to={extraButton.to} className="tab-bar-extra-button">
-        <ExtraIcon size={28} strokeWidth={2} />
+        <ExtraIcon size={28} weight="bold" />
       </NavLink>
     </>
     );

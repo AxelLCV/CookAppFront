@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus } from 'lucide-react';
+import { PlusIcon } from '@phosphor-icons/react';
 import { getUnits, type UnitOption } from '../../api/units';
 import type { IngredientOption } from '../../api/ingredients';
 import { IngredientAutocomplete } from './IngredientAutocomplete';
@@ -95,7 +95,7 @@ export function IngredientsField({ isAdmin, disabled, onChange }: IngredientsFie
             title={t('recipeForm.createIngredient')}
             aria-label={t('recipeForm.createIngredient')}
           >
-            <Plus size={18} />
+            <PlusIcon size={18} />
           </button>
         )}
       </div>

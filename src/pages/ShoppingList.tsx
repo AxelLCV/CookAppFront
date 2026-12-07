@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ShoppingCart, Trash2, WifiOff } from 'lucide-react';
+import { ShoppingCartIcon, TrashIcon, WifiSlashIcon } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/features/auth';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
@@ -170,7 +170,7 @@ export function ShoppingList() {
       <div className="shopping-list-page">
         <h1 className="shopping-list-title">{t('shoppingList.title')}</h1>
         <div className="shopping-list-empty">
-          <ShoppingCart size={48} strokeWidth={1.5} />
+          <ShoppingCartIcon size={48} weight="light" />
           <p>{t('shoppingList.noHousehold')}</p>
           <div className="shopping-list-create-household">
             <input
@@ -198,7 +198,7 @@ export function ShoppingList() {
 
       {!isOnline && (
         <div className="shopping-list-offline-banner">
-          <WifiOff size={16} />
+          <WifiSlashIcon size={16} />
           <span>{t('shoppingList.offlineBanner')}</span>
         </div>
       )}
@@ -254,7 +254,7 @@ export function ShoppingList() {
 
       {state === 'ready' && items.length === 0 && (
         <div className="shopping-list-empty">
-          <ShoppingCart size={48} strokeWidth={1.5} />
+          <ShoppingCartIcon size={48} weight="light" />
           <p>{t('shoppingList.empty')}</p>
         </div>
       )}
@@ -277,7 +277,7 @@ export function ShoppingList() {
                 aria-label={t('shoppingList.removeItem')}
                 title={t('shoppingList.removeItem')}
               >
-                <Trash2 size={16} />
+                <TrashIcon size={16} />
               </button>
             </li>
           ))}
@@ -301,7 +301,7 @@ export function ShoppingList() {
                   aria-label={t('shoppingList.removeItem')}
                   title={t('shoppingList.removeItem')}
                 >
-                  <Trash2 size={16} />
+                  <TrashIcon size={16} />
                 </button>
               </li>
             ))}

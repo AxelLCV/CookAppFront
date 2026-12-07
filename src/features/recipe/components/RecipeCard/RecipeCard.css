@@ -1,3 +1,19 @@
+.recipe-card-wrapper {
+  position: relative;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.recipe-card-swipe-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: var(--spacing-lg);
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+}
+
 .recipe-card {
   display: flex;
   flex-direction: row;
@@ -9,11 +25,22 @@
   overflow: hidden;
   text-decoration: none;
   color: inherit;
+  touch-action: pan-y;
+  -webkit-user-drag: none;
+  user-select: none;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .recipe-card:active {
   transform: scale(0.98);
+}
+
+.recipe-card-dragging {
+  transition: none;
+}
+
+.recipe-card-dragging:active {
+  transform: none;
 }
 
 .recipe-card-image {

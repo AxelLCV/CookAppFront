@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Heart } from 'lucide-react';
+import { HeartIcon } from '@phosphor-icons/react';
 import { Button } from './Button';
 
 const meta: Meta<typeof Button> = {
@@ -43,7 +43,7 @@ export const WithIcon: Story = {
   args: {
     children: (
       <>
-        <Heart size={16} /> Favoris
+        <HeartIcon size={16} /> Favoris
       </>
     ),
     variant: 'primary',

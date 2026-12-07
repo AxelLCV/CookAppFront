@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ZoomIn, ZoomOut } from 'lucide-react';
+import { MagnifyingGlassPlusIcon, MagnifyingGlassMinusIcon } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/Button';
 import './ImageCropModal.css';
 
@@ -175,7 +175,7 @@ export function ImageCropModal({ imageUrl, onCancel, onConfirm }: ImageCropModal
         </div>
 
         <div className="image-crop-zoom-row">
-          <ZoomOut size={16} />
+          <MagnifyingGlassMinusIcon size={16} />
           <input
             type="range"
             className="image-crop-zoom"
@@ -187,7 +187,7 @@ export function ImageCropModal({ imageUrl, onCancel, onConfirm }: ImageCropModal
             disabled={!natural || isExporting}
             aria-label={t('recipeForm.cropZoom')}
           />
-          <ZoomIn size={16} />
+          <MagnifyingGlassPlusIcon size={16} />
         </div>
 
         <div className="image-crop-actions">

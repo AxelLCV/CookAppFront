@@ -1,7 +1,18 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChefHat, Clock, Heart, ImageOff, ListOrdered, Star, Tag, UtensilsCrossed, Users, Wine } from 'lucide-react';
+import {
+  ChefHatIcon,
+  ClockIcon,
+  HeartIcon,
+  ImageBrokenIcon,
+  ListNumbersIcon,
+  StarIcon,
+  TagIcon,
+  ForkKnifeIcon,
+  UsersIcon,
+  WineIcon,
+} from '@phosphor-icons/react';
 import { getRecipe, toggleFavorite, RecipeStepsList, RecipeReviews, type RecipeDetail as RecipeDetailData } from '@/features/recipe';
 import { Button } from '@/components/ui/Button';
 import './RecipeDetail.css';
@@ -70,7 +81,7 @@ export function RecipeDetail() {
         </div>
       ) : (
         <div className="recipe-detail-gallery-placeholder">
-          <ImageOff size={40} strokeWidth={1.5} />
+          <ImageBrokenIcon size={40} weight="light" />
         </div>
       )}
 
@@ -83,20 +94,20 @@ export function RecipeDetail() {
             onClick={handleToggleFavorite}
             aria-label={t(recipe.isFavorited ? 'recipeDetail.removeFavorite' : 'recipeDetail.addFavorite')}
           >
-            <Heart size={22} fill={recipe.isFavorited ? 'currentColor' : 'none'} />
+            <HeartIcon size={22} weight={recipe.isFavorited ? 'fill' : 'regular'} />
           </button>
         </div>
 
         <div className="recipe-detail-meta">
           <span className="meta-item">
-            <Clock size={16} /> {totalTime} {t('recipes.minutes')}
+            <ClockIcon size={16} /> {totalTime} {t('recipes.minutes')}
           </span>
           <span className="meta-item">
-            <Users size={16} /> {recipe.part} {recipe.part > 1 ? t('recipes.people') : t('recipes.person')}
+            <UsersIcon size={16} /> {recipe.part} {recipe.part > 1 ? t('recipes.people') : t('recipes.person')}
           </span>
           {recipe.note > 0 && (
             <span className="meta-item">
-              <Star size={16} fill="currentColor" /> {recipe.note}/5
+              <StarIcon size={16} weight="fill" /> {recipe.note}/5
             </span>
           )}
         </div>
@@ -121,7 +132,7 @@ export function RecipeDetail() {
 
         {recipe.ingredients.length > 0 && (
           <section className="recipe-detail-section">
-            <h2><ChefHat size={18} /> {t('recipeDetail.ingredientsTitle')}</h2>
+            <h2><ChefHatIcon size={18} /> {t('recipeDetail.ingredientsTitle')}</h2>
             <ul className="recipe-detail-ingredients">
               {recipe.ingredients.map((item, index) => (
                 <li key={index}>
@@ -137,14 +148,14 @@ export function RecipeDetail() {
 
         {recipe.steps.length > 0 && (
           <section className="recipe-detail-section">
-            <h2><ListOrdered size={18} /> {t('recipeDetail.stepsTitle')}</h2>
+            <h2><ListNumbersIcon size={18} /> {t('recipeDetail.stepsTitle')}</h2>
             <RecipeStepsList steps={recipe.steps} />
           </section>
         )}
 
         {recipe.ustensils.length > 0 && (
           <section className="recipe-detail-section">
-            <h2><UtensilsCrossed size={18} /> {t('recipeDetail.ustensilsTitle')}</h2>
+            <h2><ForkKnifeIcon size={18} /> {t('recipeDetail.ustensilsTitle')}</h2>
             <ul className="recipe-detail-chips">
               {recipe.ustensils.map((item) => (
                 <li key={item.ustensil.id}>{item.ustensil.translations[0]?.name}</li>
@@ -155,7 +166,7 @@ export function RecipeDetail() {
 
         {recipe.tags.length > 0 && (
           <section className="recipe-detail-section">
-            <h2><Tag size={18} /> {t('recipeDetail.tagsTitle')}</h2>
+            <h2><TagIcon size={18} /> {t('recipeDetail.tagsTitle')}</h2>
             <ul className="recipe-detail-chips">
               {recipe.tags.map((item) => (
                 <li key={item.tag.id}>{item.tag.translations[0]?.name}</li>
@@ -166,7 +177,7 @@ export function RecipeDetail() {
 
         {recipe.wines.length > 0 && (
           <section className="recipe-detail-section">
-            <h2><Wine size={18} /> {t('recipeDetail.winesTitle')}</h2>
+            <h2><WineIcon size={18} /> {t('recipeDetail.winesTitle')}</h2>
             <ul className="recipe-detail-chips">
               {recipe.wines.map((item) => (
                 <li key={item.wine.id}>{item.wine.translations[0]?.name}</li>

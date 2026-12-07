@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus, Trash2 } from 'lucide-react';
+import { PlusIcon, TrashIcon } from '@phosphor-icons/react';
 import type { UnitOption } from '../../api/units';
 import { CreateUnitPanel } from './CreateUnitPanel';
 
@@ -68,7 +68,7 @@ export function IngredientRow({ row, units, isAdmin, disabled, onUpdate, onRemov
             title={t('recipeForm.createUnit')}
             aria-label={t('recipeForm.createUnit')}
           >
-            <Plus size={18} />
+            <PlusIcon size={18} />
           </button>
         )}
         <button
@@ -79,7 +79,7 @@ export function IngredientRow({ row, units, isAdmin, disabled, onUpdate, onRemov
           title={t('recipeForm.removeIngredient')}
           aria-label={t('recipeForm.removeIngredient')}
         >
-          <Trash2 size={18} />
+          <TrashIcon size={18} />
         </button>
       </div>
 

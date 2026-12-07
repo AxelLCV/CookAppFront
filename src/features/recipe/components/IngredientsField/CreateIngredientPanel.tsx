@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus } from 'lucide-react';
+import { PlusIcon } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/Button';
 import { createIngredient, type IngredientOption } from '../../api/ingredients';
 import { getDepartments, type DepartmentOption } from '../../api/departments';
@@ -98,7 +98,7 @@ export function CreateIngredientPanel({ initialName, onCreated, onCancel }: Crea
             title={t('recipeForm.createDepartment')}
             aria-label={t('recipeForm.createDepartment')}
           >
-            <Plus size={18} />
+            <PlusIcon size={18} />
           </button>
         </div>
 

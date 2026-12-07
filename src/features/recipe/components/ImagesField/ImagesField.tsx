@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Trash2 } from 'lucide-react';
+import { TrashIcon } from '@phosphor-icons/react';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { Button } from '@/components/ui/Button';
 import { ImageCropModal } from '../ImageCropModal';
@@ -97,7 +97,7 @@ export function ImagesField({ disabled, onChange }: ImagesFieldProps) {
                 title={t('recipeForm.removeImage')}
                 aria-label={t('recipeForm.removeImage')}
               >
-                <Trash2 size={14} />
+                <TrashIcon size={14} />
               </button>
             </div>
           ))}

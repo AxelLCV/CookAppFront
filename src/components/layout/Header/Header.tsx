@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CircleUserRound } from 'lucide-react';
+import { UserCircleIcon } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { ROUTES } from '@/config/routes';
 import { useHousehold } from '@/features/household';
@@ -11,14 +11,12 @@ export function Header() {
 
   return (
     <header className="app-header">
-      <img src="/icons/icon-192.png" alt={t('home.welcome')} className="app-header-logo" />
-
       <span className="app-header-household">
         {currentHousehold?.name ?? t('header.noHousehold')}
       </span>
 
       <Link to={ROUTES.PROFILE} className="app-header-profile" aria-label={t('header.settings')}>
-        <CircleUserRound size={28} strokeWidth={1.5} />
+        <UserCircleIcon size={28} weight="light" />
       </Link>
     </header>
   );

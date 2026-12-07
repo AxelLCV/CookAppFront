@@ -15,8 +15,6 @@ export function Home() {
 
   return (
     <div className="home-hero">
-      <h1 className="home-hero-title">{t('home.welcome')}</h1>
-
       <div className="home-hero-actions">
         <Link to={ROUTES.LOGIN}>
           <Button variant="primary">{t('home.login')}</Button>

@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BookOpen, Clock, Flame, Snowflake, Star, Trash2, Users } from 'lucide-react';
+import { BookOpenIcon, ClockIcon, FlameIcon, SnowflakeIcon, StarIcon, TrashIcon, UsersIcon } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/features/auth';
 import { createRecipe } from '../../api/recipes';
@@ -176,7 +176,7 @@ export function CreateRecipeForm() {
               <span className="stage-number">{index + 1}.</span>
               {field.kind === 'recipe' ? (
                 <div className="stage-recipe-chip">
-                  <BookOpen size={16} />
+                  <BookOpenIcon size={16} />
                   <span>{field.recipeName}</span>
                 </div>
               ) : (
@@ -196,7 +196,7 @@ export function CreateRecipeForm() {
                   title={t('recipeForm.removeStage')}
                   aria-label={t('recipeForm.removeStage')}
                 >
-                  <Trash2 size={18} />
+                  <TrashIcon size={18} />
                 </button>
               )}
             </div>
@@ -232,19 +232,19 @@ export function CreateRecipeForm() {
 
       <div className="form-row">
         <div className="form-group">
-          <label htmlFor="preparationTime"><Clock size={16} /> {t('recipeForm.preparationLabel')}</label>
+          <label htmlFor="preparationTime"><ClockIcon size={16} /> {t('recipeForm.preparationLabel')}</label>
           <input id="preparationTime" type="number" min="0" disabled={isSubmitting} {...register('preparationTime')} />
           {errors.preparationTime && <span className="field-error">{errors.preparationTime.message}</span>}
         </div>
 
         <div className="form-group">
-          <label htmlFor="cookingTime"><Flame size={16} /> {t('recipeForm.cookingLabel')}</label>
+          <label htmlFor="cookingTime"><FlameIcon size={16} /> {t('recipeForm.cookingLabel')}</label>
           <input id="cookingTime" type="number" min="0" disabled={isSubmitting} {...register('cookingTime')} />
           {errors.cookingTime && <span className="field-error">{errors.cookingTime.message}</span>}
         </div>
 
         <div className="form-group">
-          <label htmlFor="restTime"><Snowflake size={16} /> {t('recipeForm.restLabel')}</label>
+          <label htmlFor="restTime"><SnowflakeIcon size={16} /> {t('recipeForm.restLabel')}</label>
           <input id="restTime" type="number" min="0" disabled={isSubmitting} {...register('restTime')} />
           {errors.restTime && <span className="field-error">{errors.restTime.message}</span>}
         </div>
@@ -252,13 +252,13 @@ export function CreateRecipeForm() {
 
       <div className="form-row">
         <div className="form-group">
-          <label htmlFor="part"><Users size={16} /> {t('recipeForm.partLabel')}</label>
+          <label htmlFor="part"><UsersIcon size={16} /> {t('recipeForm.partLabel')}</label>
           <input id="part" type="number" min="1" max="20" disabled={isSubmitting} {...register('part')} />
           {errors.part && <span className="field-error">{errors.part.message}</span>}
         </div>
 
         <div className="form-group">
-          <label htmlFor="note"><Star size={16} /> {t('recipeForm.noteLabel')}</label>
+          <label htmlFor="note"><StarIcon size={16} /> {t('recipeForm.noteLabel')}</label>
           <input id="note" type="number" min="0" max="5" step="0.1" disabled={isSubmitting} {...register('note')} />
           {errors.note && <span className="field-error">{errors.note.message}</span>}
         </div>

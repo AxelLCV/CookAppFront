@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Crown, Plus, Trash2, UserPlus, X } from 'lucide-react';
+import { CrownIcon, PlusIcon, TrashIcon, UserPlusIcon, XIcon } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/features/auth';
 import { useHousehold } from '../../hooks';
@@ -146,7 +146,7 @@ export function HouseholdManager() {
           disabled={isCreating}
         />
         <Button type="submit" variant="secondary" disabled={isCreating || !newHouseholdName.trim()}>
-          <Plus size={16} /> {t('household.create')}
+          <PlusIcon size={16} /> {t('household.create')}
         </Button>
       </form>
 
@@ -167,7 +167,7 @@ export function HouseholdManager() {
             {currentHousehold.members.map((member) => (
               <li key={member.userId} className="household-member">
                 <span className="household-member-name">
-                  {member.role === 'OWNER' && <Crown size={14} />}
+                  {member.role === 'OWNER' && <CrownIcon size={14} />}
                   {member.user.username}
                 </span>
                 {(isOwner || member.userId === user?.id) && (
@@ -178,7 +178,7 @@ export function HouseholdManager() {
                     aria-label={member.userId === user?.id ? t('household.leave') : t('household.removeMember')}
                     title={member.userId === user?.id ? t('household.leave') : t('household.removeMember')}
                   >
-                    <X size={14} />
+                    <XIcon size={14} />
                   </button>
                 )}
               </li>
@@ -194,13 +194,13 @@ export function HouseholdManager() {
               disabled={isAddingMember}
             />
             <Button type="submit" variant="secondary" disabled={isAddingMember || !newMemberUsername.trim()}>
-              <UserPlus size={16} /> {t('household.addMember')}
+              <UserPlusIcon size={16} /> {t('household.addMember')}
             </Button>
           </form>
 
           {isOwner && (
             <Button variant="danger" onClick={handleDelete} disabled={isDeleting}>
-              <Trash2 size={16} /> {t('household.delete')}
+              <TrashIcon size={16} /> {t('household.delete')}
             </Button>
           )}
         </div>

@@ -1,4 +1,4 @@
-import { Construction } from 'lucide-react';
+import { BarricadeIcon } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import './UnderConstruction.css';
 
@@ -13,7 +13,7 @@ export function UnderConstruction({ titleKey }: UnderConstructionProps) {
     <div className="under-construction-page">
       <h1 className="under-construction-title">{t(titleKey)}</h1>
       <div className="under-construction-content">
-        <Construction size={48} strokeWidth={1.5} />
+        <BarricadeIcon size={48} weight="light" />
         <p>{t('underConstruction.message')}</p>
       </div>
     </div>

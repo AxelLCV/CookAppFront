@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen } from 'lucide-react';
+import { BookOpenIcon } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import type { ResolvedRecipeStep } from '../../types/recipes';
 import { ROUTES } from '@/config/routes';
@@ -22,7 +22,7 @@ export function RecipeStepsList({ steps, depth = 0 }: RecipeStepsListProps) {
           ) : (
             <div className="recipe-step-subrecipe">
               <div className="recipe-step-subrecipe-header">
-                <BookOpen size={16} />
+                <BookOpenIcon size={16} />
                 <span>{step.recipe.translations[0]?.name ?? ''}</span>
                 <Link to={ROUTES.RECIPE_DETAIL(step.recipe.slug)} className="recipe-step-subrecipe-link">
                   {t('recipeDetail.seeRecipe')}

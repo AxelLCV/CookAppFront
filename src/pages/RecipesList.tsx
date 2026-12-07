@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChefHat } from 'lucide-react';
+import { ChefHatIcon } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { getRecipes, RecipeCard, type Recipe } from '@/features/recipe';
 import { Button } from '@/components/ui/Button';
@@ -112,7 +112,7 @@ export function RecipesList({ filter = 'all' }: RecipesListProps) {
 
       {state === 'ready' && recipes.length === 0 && (
         <div className="recipes-list-empty">
-          <ChefHat size={48} strokeWidth={1.5} />
+          <ChefHatIcon size={48} weight="light" />
           <p>{t('recipes.empty')}</p>
           <Link to={ROUTES.RECIPE_NEW}>
             <Button variant="primary">{t('recipes.emptyCta')}</Button>
