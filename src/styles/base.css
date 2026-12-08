@@ -9,3 +9,7 @@ body {
   background-color: var(--color-bg-primary);
   font-family: var(--font-family-primary);
 }
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
