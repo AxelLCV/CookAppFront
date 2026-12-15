@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import type { MouseEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { HeartIcon, ImageBrokenIcon, StarIcon, ChefHatIcon, CoinIcon, MoonIcon, CookingPotIcon, KnifeIcon} from '@phosphor-icons/react';
+import { HeartIcon, ImageBrokenIcon, StarIcon, ChefHatIcon, CoinIcon, ClockIcon, KnifeIcon} from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import type { Difficulty, Recipe } from '../../types/recipes';
 import { ROUTES } from '@/config/routes';
@@ -25,6 +25,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
   const { t } = useTranslation('common');
   const translation = recipe.translations?.[0];
   const imageUrl = recipe.images?.[0];
+  const totalTime = recipe.cookingTime + recipe.restTime + recipe.restTime;
   const [isFavorited, setIsFavorited] = useState(recipe.isFavorited ?? false);
   const [syncedFavorited, setSyncedFavorited] = useState(recipe.isFavorited ?? false);
 
@@ -170,10 +171,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
                 <KnifeIcon size={20} /> {recipe.preparationTime} {t('recipes.minutes')}
               </span>
               <span className="meta-item">
-                <MoonIcon size={20} /> {recipe.restTime} {t('recipes.minutes')}
-              </span>
-              <span className="meta-item">
-                <CookingPotIcon size={20} /> {recipe.cookingTime} {t('recipes.minutes')}
+                <ClockIcon size={20} /> {totalTime} {t('recipes.minutes')}
               </span>
             </div>
           </div>
