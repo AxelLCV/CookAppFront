@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import type { MouseEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ClockIcon, HeartIcon, ImageBrokenIcon, StarIcon, ChefHatIcon, CoinIcon, MoonIcon, CookingPotIcon, KnifeIcon} from '@phosphor-icons/react';
+import { HeartIcon, ImageBrokenIcon, StarIcon, ChefHatIcon, CoinIcon, MoonIcon, CookingPotIcon, KnifeIcon} from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import type { Difficulty, Recipe } from '../../types/recipes';
 import { ROUTES } from '@/config/routes';
@@ -24,7 +24,6 @@ const DIFFICULTY_LEVEL: Record<Difficulty, number> = { EASY: 1, MEDIUM: 2, HARD:
 export function RecipeCard({ recipe }: RecipeCardProps) {
   const { t } = useTranslation('common');
   const translation = recipe.translations?.[0];
-  const totalTime = recipe.preparationTime + recipe.cookingTime + recipe.restTime;
   const imageUrl = recipe.images?.[0];
   const [isFavorited, setIsFavorited] = useState(recipe.isFavorited ?? false);
   const [syncedFavorited, setSyncedFavorited] = useState(recipe.isFavorited ?? false);
