@@ -1,5 +1,5 @@
 .recipes-list-page {
-  padding: var(--spacing-md);
+  padding: var(--spacing-xs);
 }
 
 .recipes-list-title {
@@ -30,7 +30,7 @@
 .recipes-list-grid {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--spacing-xs);
 }
 
 .recipes-list-sentinel {

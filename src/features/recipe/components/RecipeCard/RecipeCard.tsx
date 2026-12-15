@@ -121,7 +121,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
             <span className="recipe-card-rating recipe-card-stars" aria-label={`${recipe.note}/5`}>
               <span className="recipe-card-rating-track">
                 {[1, 2, 3, 4, 5].map((value) => (
-                  <StarIcon key={value} size={25} />
+                  <StarIcon key={value} size={20} />
                 ))}
               </span>
               <span
@@ -129,7 +129,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
                 style={{ width: `${Math.max(0, Math.min(100, (recipe.note / 5) * 100))}%` }}
               >
                 {[1, 2, 3, 4, 5].map((value) => (
-                  <StarIcon key={value} size={25} weight="fill" />
+                  <StarIcon key={value} size={20} weight="fill" />
                 ))}
               </span>
             </span>
@@ -138,7 +138,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
               <span className="recipe-card-rating" aria-label={recipe.difficulty ?? undefined}>
                 <span className="recipe-card-rating-track">
                   {[1, 2, 3].map((value) => (
-                    <ChefHatIcon key={value} size={25} />
+                    <ChefHatIcon key={value} size={20} />
                   ))}
                 </span>
                 <span
@@ -146,7 +146,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
                   style={{ width: `${((recipe.difficulty ? DIFFICULTY_LEVEL[recipe.difficulty] : 0) / 3) * 100}%` }}
                 >
                   {[1, 2, 3].map((value) => (
-                    <ChefHatIcon key={value} size={25} weight="fill" />
+                    <ChefHatIcon key={value} size={20} weight="fill" />
                   ))}
                 </span>
               </span>
@@ -154,12 +154,12 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
               <span className="recipe-card-rating" aria-label={recipe.price != null ? `${recipe.price} €` : undefined}>
                 <span className="recipe-card-rating-track">
                   {[1, 2, 3].map((value) => (
-                    <CoinIcon key={value} size={25} />
+                    <CoinIcon key={value} size={20} />
                   ))}
                 </span>
                 <span className="recipe-card-rating-fill" style={{ width: '0%' }}>
                   {[1, 2, 3].map((value) => (
-                    <CoinIcon key={value} size={25} weight="fill" />
+                    <CoinIcon key={value} size={20} weight="fill" />
                   ))}
                 </span>
               </span>
@@ -167,13 +167,13 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
 
             <div className="recipe-card-time">
               <span className="meta-item">
-                <KnifeIcon size={25} /> {recipe.preparationTime} {t('recipes.minutes')}
+                <KnifeIcon size={20} /> {recipe.preparationTime} {t('recipes.minutes')}
               </span>
               <span className="meta-item">
-                <MoonIcon size={25} /> {recipe.restTime} {t('recipes.minutes')}
+                <MoonIcon size={20} /> {recipe.restTime} {t('recipes.minutes')}
               </span>
               <span className="meta-item">
-                <CookingPotIcon size={25} /> {recipe.cookingTime} {t('recipes.minutes')}
+                <CookingPotIcon size={20} /> {recipe.cookingTime} {t('recipes.minutes')}
               </span>
             </div>
           </div>
