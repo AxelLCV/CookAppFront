@@ -8,6 +8,8 @@ const baseRecipe: Recipe = {
   images: [],
   part: 4,
   note: 4.2,
+  difficulty: 'MEDIUM',
+  price: 12.5,
   preparationTime: 15,
   cookingTime: 30,
   restTime: 0,

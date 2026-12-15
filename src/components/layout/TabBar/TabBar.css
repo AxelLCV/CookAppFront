@@ -10,7 +10,7 @@
   gap: var(--spacing-md);
   height: var(--tab-bar-height);
   padding: 0 var(--spacing-md);
-  background-color: var(--color-bg-secondary);
+  background-color: var(--color-bg-primary);
   border-radius: var(--border-radius-full);
   box-shadow: var(--shadow-xl);
 }

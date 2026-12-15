@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import type { MouseEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ClockIcon, HeartIcon, ImageBrokenIcon, StarIcon } from '@phosphor-icons/react';
+import { ClockIcon, HeartIcon, ImageBrokenIcon, StarIcon, ChefHatIcon, CoinIcon, MoonIcon, CookingPotIcon, KnifeIcon} from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
-import type { Recipe } from '../../types/recipes';
+import type { Difficulty, Recipe } from '../../types/recipes';
 import { ROUTES } from '@/config/routes';
 import { toggleFavorite } from '../../api/recipes';
 import './RecipeCard.css';
@@ -17,6 +17,9 @@ const SWIPE_LIKE_THRESHOLD = 100;
 // Below this (px), a pointer down/up is treated as a tap, not a drag, so the
 // card's own navigation still works for a normal click.
 const DRAG_CLICK_THRESHOLD = 8;
+
+// How many of the 3 chef-hat icons are filled in to represent each difficulty level.
+const DIFFICULTY_LEVEL: Record<Difficulty, number> = { EASY: 1, MEDIUM: 2, HARD: 3 };
 
 export function RecipeCard({ recipe }: RecipeCardProps) {
   const { t } = useTranslation('common');
@@ -44,15 +47,6 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
     setIsFavorited(true);
     toggleFavorite(recipe.slug).catch(() => {
       setIsFavorited(false);
-    });
-  };
-
-  const handleToggleFavorite = (event: MouseEvent) => {
-    event.preventDefault();
-    event.stopPropagation();
-    setIsFavorited((current) => !current);
-    toggleFavorite(recipe.slug).catch(() => {
-      setIsFavorited((current) => !current);
     });
   };
 
@@ -119,31 +113,16 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
               <ImageBrokenIcon size={28} weight="light" />
             </div>
           )}
-          <button
-            type="button"
-            className={`recipe-card-favorite${isFavorited ? ' recipe-card-favorite-active' : ''}`}
-            onClick={handleToggleFavorite}
-            aria-label={t(isFavorited ? 'recipeDetail.removeFavorite' : 'recipeDetail.addFavorite')}
-          >
-            <HeartIcon size={16} weight={isFavorited ? 'fill' : 'regular'} />
-          </button>
         </div>
 
         <div className="recipe-card-content">
           <h3 className="recipe-card-title">{translation?.name || 'Sans nom'}</h3>
 
-          <p className="recipe-card-description">
-            {translation?.description || 'Pas de description'}
-          </p>
-
-          <div className="recipe-card-meta">
-            <span className="meta-item">
-              <ClockIcon size={14} /> {totalTime} {t('recipes.minutes')}
-            </span>
-            <span className="recipe-card-rating" aria-label={`${recipe.note}/5`}>
+          <div className="recipe-card-footer">
+            <span className="recipe-card-rating recipe-card-stars" aria-label={`${recipe.note}/5`}>
               <span className="recipe-card-rating-track">
                 {[1, 2, 3, 4, 5].map((value) => (
-                  <StarIcon key={value} size={14} />
+                  <StarIcon key={value} size={25} />
                 ))}
               </span>
               <span
@@ -151,10 +130,53 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
                 style={{ width: `${Math.max(0, Math.min(100, (recipe.note / 5) * 100))}%` }}
               >
                 {[1, 2, 3, 4, 5].map((value) => (
-                  <StarIcon key={value} size={14} weight="fill" />
+                  <StarIcon key={value} size={25} weight="fill" />
                 ))}
               </span>
             </span>
+
+            <div className="recipe-card-difficulty-price">
+              <span className="recipe-card-rating" aria-label={recipe.difficulty ?? undefined}>
+                <span className="recipe-card-rating-track">
+                  {[1, 2, 3].map((value) => (
+                    <ChefHatIcon key={value} size={25} />
+                  ))}
+                </span>
+                <span
+                  className="recipe-card-rating-fill"
+                  style={{ width: `${((recipe.difficulty ? DIFFICULTY_LEVEL[recipe.difficulty] : 0) / 3) * 100}%` }}
+                >
+                  {[1, 2, 3].map((value) => (
+                    <ChefHatIcon key={value} size={25} weight="fill" />
+                  ))}
+                </span>
+              </span>
+              {/* TODO: fill width is a placeholder until price tiers (€ / €€ / €€€) are defined. */}
+              <span className="recipe-card-rating" aria-label={recipe.price != null ? `${recipe.price} €` : undefined}>
+                <span className="recipe-card-rating-track">
+                  {[1, 2, 3].map((value) => (
+                    <CoinIcon key={value} size={25} />
+                  ))}
+                </span>
+                <span className="recipe-card-rating-fill" style={{ width: '0%' }}>
+                  {[1, 2, 3].map((value) => (
+                    <CoinIcon key={value} size={25} weight="fill" />
+                  ))}
+                </span>
+              </span>
+            </div>
+
+            <div className="recipe-card-time">
+              <span className="meta-item">
+                <KnifeIcon size={25} /> {recipe.preparationTime} {t('recipes.minutes')}
+              </span>
+              <span className="meta-item">
+                <MoonIcon size={25} /> {recipe.restTime} {t('recipes.minutes')}
+              </span>
+              <span className="meta-item">
+                <CookingPotIcon size={25} /> {recipe.cookingTime} {t('recipes.minutes')}
+              </span>
+            </div>
           </div>
         </div>
       </Link>

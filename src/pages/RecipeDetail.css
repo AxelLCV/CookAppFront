@@ -16,9 +16,10 @@
 }
 
 .recipe-detail-gallery img {
-  width: 100%;
-  min-width: 100%;
+  width: 240px;
+  min-width: 240px;
   height: 240px;
+  border-radius: 50%;
   object-fit: cover;
   scroll-snap-align: start;
   flex-shrink: 0;

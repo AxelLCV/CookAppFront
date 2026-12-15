@@ -1,3 +1,5 @@
+export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD';
+
 export type RecipeStepInput =
   | { type: 'text'; text: string }
   | { type: 'recipe'; recipeId: number };
@@ -23,6 +25,8 @@ export type Recipe = {
   images: string[];
   part: number;
   note: number;
+  difficulty: Difficulty | null;
+  price: number | null;
   preparationTime: number;
   cookingTime: number;
   restTime: number;

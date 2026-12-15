@@ -24,13 +24,13 @@
   --color-info-hover: #138496;
   --color-info-light: #d1ecf1;
 
-  --color-text-primary: var(--color-primary);
+  --color-text-primary: #000000;
   --color-text-secondary: var(--color-primary);
   --color-text-muted: #c1caaf;
   --color-text-white: #f7f8f4;
   
   --color-bg-primary: #F8F9FA;
-  --color-bg-secondary: #F8F9FA;
+  --color-bg-secondary: #e8a71a80;
   --color-bg-dark: #343a40;
   --color-bg-overlay: rgba(0, 0, 0, 0.5);
 
