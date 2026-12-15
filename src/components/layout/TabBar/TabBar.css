@@ -50,7 +50,7 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background-color: var(--color-secondary);
-  color: var(--color-text-secondary);
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
   box-shadow: var(--shadow-md);
 }
