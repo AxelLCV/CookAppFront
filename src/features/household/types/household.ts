@@ -1,23 +1,20 @@
+import type { Named } from '@/utils/names';
+
 export type HouseholdRole = 'OWNER' | 'MEMBER';
 
 export type HouseholdMember = {
   userId: string;
-  householdId: string;
   role: HouseholdRole;
-  joinedAt: string;
-  user: {
-    id: string;
-    username: string;
-  };
+  user: { id: string; username: string };
 };
 
-export type Household = {
-  id: string;
-  name: string;
-  createdAt: string;
-  members: HouseholdMember[];
+export type Household = { id: string; name: string; members: HouseholdMember[] };
+
+export type Invitation = {
+  id: number;
+  household: { id: string; name: string };
+  user: { id: string; username: string };
+  invitedBy: { id: string; username: string } | null;
 };
 
-export type CreateHouseholdInput = {
-  name: string;
-};
+export type Ustensil = Named & { id: number };

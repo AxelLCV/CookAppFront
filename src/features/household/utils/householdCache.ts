@@ -1,13 +1,15 @@
 import { Preferences } from '@capacitor/preferences';
 import type { Household } from '../types/household';
 
-const HOUSEHOLDS_KEY = 'cached_households';
+export type Kitchens = { households: Household[]; personalId: string | null };
 
-export async function saveCachedHouseholds(households: Household[]): Promise<void> {
-  await Preferences.set({ key: HOUSEHOLDS_KEY, value: JSON.stringify(households) });
+const keyOf = (userId: string) => `kitchens_${userId}`;
+
+export async function saveCachedKitchens(userId: string, kitchens: Kitchens): Promise<void> {
+  await Preferences.set({ key: keyOf(userId), value: JSON.stringify(kitchens) });
 }
 
-export async function getCachedHouseholds(): Promise<Household[]> {
-  const { value } = await Preferences.get({ key: HOUSEHOLDS_KEY });
-  return value ? (JSON.parse(value) as Household[]) : [];
+export async function getCachedKitchens(userId: string): Promise<Kitchens | null> {
+  const { value } = await Preferences.get({ key: keyOf(userId) });
+  return value ? (JSON.parse(value) as Kitchens) : null;
 }

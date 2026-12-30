@@ -1,87 +1,107 @@
+import type { Allergen, Diet } from '@/features/preferences';
+import type { Named } from '@/utils/names';
+
 export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD';
+export const DIFFICULTIES: Difficulty[] = ['EASY', 'MEDIUM', 'HARD'];
 
-export type RecipeStepInput =
-  | { type: 'text'; text: string }
-  | { type: 'recipe'; recipeId: number };
+type Times = { preparationTime: number | null; cookingTime: number | null; restTime: number | null };
 
-export type CreateRecipeInput = {
-  name: string;
-  slug: string;
-  description?: string;
-  images?: string[],
-  part: number,
-  note?: number,
-  preparationTime?: number;
-  cookingTime?: number;
-  restTime?: number;
-  stage: RecipeStepInput[];
-  isPublished?: boolean;
-  ingredients?: { ingredientId: number; unitId: number; quantity: number }[];
-};
+/** Enough to show a recipe in a list or in a plan. */
+export type RecipeSummary = Named &
+  Times & { id: number; slug: string; images: string[]; part: number; difficulty: Difficulty | null };
 
-export type Recipe = {
-  id: number;
-  slug: string;
-  images: string[];
-  part: number;
-  note: number;
-  difficulty: Difficulty | null;
+export type Recipe = RecipeSummary & {
   price: number | null;
-  preparationTime: number;
-  cookingTime: number;
-  restTime: number;
+  /** The author's own rating; the two after it come from the reviews. */
+  note: number | null;
+  averageRating: number | null;
+  reviewCount: number;
   isPublished: boolean;
-  createdAt: string;
-  modifiedAt: string;
-  authorId: string;
-  isFavorited?: boolean;
-  translations: RecipeTranslation[];
-}
-
-export type RecipeTranslation = {
-  id: number;
-  name: string;
-  description: string;
-  languageId: number;
-  recipeId: number;
-}
-
-export type NamedEntity = {
-  id: number;
-  translations: { name: string }[];
+  isPortable: boolean | null;
+  authorId: string | null;
+  author: { id: string; username: string } | null;
+  isFavorited: boolean;
+  translations: { name: string; description: string | null }[];
+  estimatedCost: { total: number; perPortion: number; isComplete: boolean } | null;
+  seasonMonths: number[] | null;
+  suitability: {
+    status: 'SUITABLE' | 'UNSUITABLE' | 'UNKNOWN' | null;
+    allergens: Allergen[];
+    diets: Diet[];
+    dislikedIngredientIds: number[];
+  };
 };
 
-export type RecipeIngredientDetail = {
+export type IngredientLine = {
+  id?: number;
+  section?: string | null;
+  ingredientId: number;
+  unitId: number;
   quantity: number;
-  ingredient: NamedEntity;
-  unit: NamedEntity & { type: string };
+  note?: string | null;
+  isOptional?: boolean;
+  ingredient: Named & { id: number };
+  unit: Named & { id: number };
 };
 
-export type RecipeStepTextTranslation = {
-  id: number;
-  text: string;
-  languageId: number;
-  stepId: number;
-};
-
-export type ResolvedRecipeStep =
-  | { type: 'text'; translations: RecipeStepTextTranslation[] }
+export type RecipeStep =
+  | {
+      type: 'text';
+      id: number;
+      translations: { text: string }[];
+      timerSeconds: number | null;
+      image: string | null;
+      ingredientLineIds: number[];
+    }
   | {
       type: 'recipe';
-      recipe: {
-        id: number;
-        slug: string;
-        translations: { name: string; languageId: number }[];
-      };
+      recipe: Named & { id: number; slug: string };
       scale: number;
-      ingredients: RecipeIngredientDetail[];
-      steps: ResolvedRecipeStep[];
+      ingredients: IngredientLine[];
+      steps: RecipeStep[];
     };
 
 export type RecipeDetail = Recipe & {
-  steps: ResolvedRecipeStep[];
-  ingredients: RecipeIngredientDetail[];
-  ustensils: { ustensil: NamedEntity }[];
-  tags: { tag: NamedEntity }[];
-  wines: { wine: NamedEntity }[];
+  steps: RecipeStep[];
+  ingredients: IngredientLine[];
+  ustensils: { ustensil: Named & { id: number } }[];
+  tags: { tag: Named & { id: number } }[];
 };
+
+export type StepInput =
+  | { type: 'text'; text: string; id?: number; timerSeconds?: number | null }
+  | { type: 'recipe'; recipeId: number };
+
+export type RecipeInput = {
+  name: string;
+  slug: string;
+  description?: string | null;
+  images: string[];
+  part: number;
+  difficulty: Difficulty | null;
+  price: number | null;
+  preparationTime: number | null;
+  cookingTime: number | null;
+  restTime: number | null;
+  isPublished: boolean;
+  isPortable: boolean | null;
+  stage: StepInput[];
+  ingredients: { id?: number; section?: string | null; ingredientId: number; unitId: number; quantity: number }[];
+  ustensils: { ustensilId: number }[];
+  tags: { tagId: number }[];
+};
+
+export type RecipeFilters = {
+  search?: string;
+  authorId?: string;
+  favoritedByMe?: boolean;
+  difficulty?: Difficulty;
+  maxTime?: number;
+  inSeason?: number;
+  isPortable?: boolean;
+  suitableForMe?: boolean;
+  availableInHousehold?: string;
+  makeableInHousehold?: string;
+};
+
+export type Page<T> = { data: T[]; meta: { total: number; page: number; totalPages: number } };

@@ -1,0 +1,31 @@
+{
+  "back": "Back",
+  "cancel": "Cancel",
+  "close": "Close",
+  "save": "Save",
+  "edit": "Edit",
+  "delete": "Delete",
+  "retry": "Try again",
+  "loading": "Loading…",
+  "showMore": "Show more",
+  "oneFewer": "One fewer",
+  "oneMore": "One more",
+  "earlier": "Earlier",
+  "later": "Later",
+  "tabs": {
+    "label": "Main menu",
+    "plan": "Plan",
+    "recipes": "Recipes",
+    "shopping": "Shopping",
+    "profile": "Profile and household"
+  },
+  "photo": {
+    "adjust": "Frame the photo",
+    "hint": "Move and zoom until the dish fills the circle.",
+    "zoom": "Zoom",
+    "use": "Use this photo",
+    "sending": "Sending…",
+    "gallery": "Choose a photo",
+    "camera": "Take a photo"
+  }
+}

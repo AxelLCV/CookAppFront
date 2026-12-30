@@ -1,0 +1,110 @@
+{
+  "meal": "Repas",
+  "nobody": "Absents",
+  "toGoCount": "{{count}} à emporter",
+  "atHomeAndToGo": "{{atHome}} + {{toGo}} à emporter",
+  "mealFor": "{{meal}} pour {{people}}",
+  "mealOn": "{{day}} {{meal}}",
+  "days": "Jours",
+  "calendar": "Calendrier",
+  "goToDay": "Aller à un jour",
+  "todaysMeals": "Repas du jour",
+  "todayIs": "{{day}}, aujourd’hui",
+  "minutes": "{{count}} min",
+  "cooked": "Cuisiné",
+  "notSuitable": "Ne convient pas à {{names}}",
+  "notNeeded": "Pas de repas à prévoir",
+  "nothingYet": "Rien de prévu",
+  "choose": "Choisir",
+  "cookMeal": "Cuisiner le {{meal}}",
+  "addMeal": "Ajouter un repas",
+  "whichMeal": "Quel repas ?",
+  "makeShoppingList": "Faire ma liste de courses",
+  "dietsUnknown": "{{names}} ne partage pas son régime : il n’est pas pris en compte.",
+  "empty": {
+    "title": "Rien de prévu pour l’instant",
+    "hint": "Choisissez vos jours, dites ce qui vous fait envie, et recevez des repas à ajuster.",
+    "byHand": "Choisir les repas moi-même"
+  },
+  "people": {
+    "atHome": "À table",
+    "atHomeHint": "Personnes qui mangent à la maison",
+    "toGo": "À emporter",
+    "toGoHint": "Portions à emporter au travail",
+    "edit": "{{meal}}, modifier qui mange"
+  },
+  "change": {
+    "button": "Changer",
+    "changing": "Vous changez",
+    "choosing": "Vous choisissez",
+    "note": "Écrire une note",
+    "noteLabel": "Que mangez-vous ?",
+    "notePlaceholder": "Par exemple : des restes",
+    "notNeeded": "Pas de repas"
+  },
+  "add": {
+    "title": "Ajouter au planning",
+    "day": "Quel jour ?",
+    "confirm": "Ajouter au planning",
+    "replace": "Le remplacer",
+    "alreadyPlanned": "Déjà prévu : {{name}}"
+  },
+  "create": {
+    "open": "Créer mon planning",
+    "title": "De quoi avez-vous envie ?",
+    "placeholder": "Par exemple : des dîners rapides en semaine, un plat au fromage, et une pizza samedi.",
+    "wishes": "Envies",
+    "days": "Quels jours ?",
+    "noDay": "Choisissez au moins un jour",
+    "nothingToFill": "Ces jours sont déjà remplis",
+    "dayCount_one": "{{count}} jour",
+    "dayCount_other": "{{count}} jours",
+    "mealCount_one": "{{count}} repas",
+    "mealCount_other": "{{count}} repas",
+    "between": "{{least}} à {{most}}",
+    "peopleUnknown": "Dites qui mange dans votre semaine type",
+    "useStock": "Utiliser ce que j’ai à la maison",
+    "foodAndMore": "{{names}} et {{count}} autres",
+    "submit": "Proposer mes repas",
+    "waiting": "Je choisis vos repas…",
+    "waitingHint": "Cela peut prendre un petit moment."
+  },
+  "wishes": {
+    "QUICK": "Moins de 30 min",
+    "BATCH_COOKING": "Cuisine en avance",
+    "LOW_BUDGET": "Petit budget",
+    "LESS_MEAT": "Moins de viande",
+    "FAVORITES": "Mes favoris",
+    "NEW_RECIPES": "Nouvelles recettes"
+  },
+  "suggested": {
+    "title": "Vos repas sont prêts",
+    "subtitle": "{{range}}. Changez ce que vous voulez, puis gardez-les.",
+    "back": "Mes choix",
+    "changeSeveral": "En changer plusieurs à la fois",
+    "changePlaceholder": "Par exemple : moins de soupe",
+    "update": "Modifier",
+    "updating": "En cours…",
+    "keep": "Garder ces repas",
+    "later": "Décider plus tard",
+    "forget": "Abandonner ces propositions",
+    "nothingFound": "Rien trouvé",
+    "noRecipe": "Aucune recette ne correspond à vos régimes et ustensiles. Ajoutez des recettes ou vérifiez votre profil."
+  },
+  "resume": {
+    "text": "Vos propositions de repas vous attendent.",
+    "open": "Les voir"
+  },
+  "reasons": {
+    "ALREADY_COOKED": "Cuisiné {{day, lowercase}}",
+    "USES_STOCK": "Avec ce que vous avez",
+    "FAVORITE": "Favori",
+    "IN_SEASON": "De saison"
+  },
+  "cookedSheet": {
+    "title": "Bon appétit !",
+    "confirm": "Noter comme cuisiné",
+    "stock": "À retirer de ce que vous avez à la maison :",
+    "history": "Cette recette ira dans votre historique."
+  }
+}

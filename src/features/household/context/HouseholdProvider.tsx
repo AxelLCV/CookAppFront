@@ -1,73 +1,55 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { HouseholdContext } from './HouseholdContext';
-import { getMyHouseholds } from '../api/households';
-import { getCurrentHouseholdId, saveCurrentHouseholdId } from '../utils/currentHousehold';
-import { saveCachedHouseholds, getCachedHouseholds } from '../utils/householdCache';
-import { useAuth } from '@/features/auth';
+import { useQuery } from '@tanstack/react-query';
 import { NetworkError } from '@/config/client';
-import type { Household } from '../types/household';
+import { useAuth } from '@/features/auth';
+import { getMyHouseholds, getPlanner } from '../api/households';
+import { getCurrentHouseholdId, saveCurrentHouseholdId } from '../utils/currentHousehold';
+import { getCachedKitchens, saveCachedKitchens, type Kitchens } from '../utils/householdCache';
+import { HouseholdContext } from './HouseholdContext';
 
-type HouseholdProviderProps = {
-  children: ReactNode;
-};
+async function loadKitchens(userId: string): Promise<Kitchens> {
+  try {
+    const households = await getMyHouseholds();
+    const personalId = households.length > 0 ? null : (await getPlanner()).householdId;
+    await saveCachedKitchens(userId, { households, personalId });
+    return { households, personalId };
+  } catch (error) {
+    // The shopping list must open in a shop without network.
+    const cached = error instanceof NetworkError ? await getCachedKitchens(userId) : null;
+    if (cached) return cached;
+    throw error;
+  }
+}
 
-export function HouseholdProvider({ children }: HouseholdProviderProps) {
-  const { isAuthenticated } = useAuth();
-  const [households, setHouseholds] = useState<Household[]>([]);
-  const [currentHouseholdId, setCurrentHouseholdId] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+export function HouseholdProvider({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
+  const [chosenId, setChosenId] = useState<string | null>(null);
+  const { data, isPending, error, refetch } = useQuery({
+    queryKey: ['households', user?.id],
+    queryFn: async () => ({ ...(await loadKitchens(user!.id)), savedId: await getCurrentHouseholdId() }),
+    enabled: user !== null,
+  });
 
-  const refresh = useCallback(async () => {
-    let data: Household[];
-    try {
-      data = await getMyHouseholds();
-      await saveCachedHouseholds(data);
-    } catch (err) {
-      if (!(err instanceof NetworkError)) throw err;
-      data = await getCachedHouseholds();
-    }
-    setHouseholds(data);
-
-    const savedId = await getCurrentHouseholdId();
-    const savedIsStillMine = data.some((household) => household.id === savedId);
-    const nextId = savedIsStillMine ? savedId : (data[0]?.id ?? null);
-    setCurrentHouseholdId(nextId);
-    if (nextId) {
-      await saveCurrentHouseholdId(nextId);
-    }
-  }, []);
-
-  useEffect(() => {
-    const sync = async () => {
-      if (!isAuthenticated) {
-        setHouseholds([]);
-        setCurrentHouseholdId(null);
-        setIsLoading(false);
-        return;
-      }
-      setIsLoading(true);
-      await refresh();
-      setIsLoading(false);
-    };
-    sync();
-  }, [isAuthenticated, refresh]);
-
-  const setCurrentHousehold = (householdId: string) => {
-    setCurrentHouseholdId(householdId);
-    saveCurrentHouseholdId(householdId);
-  };
-
-  const currentHousehold = households.find((household) => household.id === currentHouseholdId) ?? null;
+  const households = data?.households ?? [];
+  const find = (id: string | null | undefined) => households.find((household) => household.id === id);
+  const currentHousehold = find(chosenId) ?? find(data?.savedId) ?? households[0] ?? null;
 
   return (
     <HouseholdContext.Provider
       value={{
         households,
         currentHousehold,
-        isLoading,
-        setCurrentHousehold,
-        refresh,
+        householdId: currentHousehold?.id ?? data?.personalId ?? null,
+        isLoading: user !== null && isPending,
+        error,
+        setCurrentHousehold: (id) => {
+          setChosenId(id);
+          void saveCurrentHouseholdId(id);
+        },
+        refresh: async () => {
+          await refetch();
+        },
       }}
     >
       {children}

@@ -1,0 +1,12 @@
+.chip {
+  min-height: 46px;
+  padding: 0 16px;
+  border: 2px solid var(--color-secondary);
+  border-radius: 23px;
+  background: var(--color-surface);
+  font-weight: 500;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--color-secondary);
+}

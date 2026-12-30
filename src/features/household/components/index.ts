@@ -1,1 +1,0 @@
-export { HouseholdManager } from './HouseholdManager';

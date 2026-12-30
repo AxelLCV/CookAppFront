@@ -1,0 +1,110 @@
+{
+  "meal": "Meal",
+  "nobody": "Out",
+  "toGoCount": "{{count}} to go",
+  "atHomeAndToGo": "{{atHome}} + {{toGo}} to go",
+  "mealFor": "{{meal}} for {{people}}",
+  "mealOn": "{{day}} {{meal}}",
+  "days": "Days",
+  "calendar": "Calendar",
+  "goToDay": "Go to a day",
+  "todaysMeals": "Today’s meals",
+  "todayIs": "{{day}}, today",
+  "minutes": "{{count}} min",
+  "cooked": "Cooked",
+  "notSuitable": "Not suitable for {{names}}",
+  "notNeeded": "No meal needed",
+  "nothingYet": "Nothing planned yet",
+  "choose": "Choose",
+  "cookMeal": "Cook {{meal}}",
+  "addMeal": "Add a meal",
+  "whichMeal": "Which meal?",
+  "makeShoppingList": "Make my shopping list",
+  "dietsUnknown": "{{names}} chose not to share their diet, so it isn’t taken into account.",
+  "empty": {
+    "title": "Nothing planned yet",
+    "hint": "Choose your days, say what you feel like, and get meals to adjust.",
+    "byHand": "Choose the meals myself"
+  },
+  "people": {
+    "atHome": "At home",
+    "atHomeHint": "People who eat at home",
+    "toGo": "To go",
+    "toGoHint": "Portions to take to work",
+    "edit": "{{meal}}, change who eats"
+  },
+  "change": {
+    "button": "Change",
+    "changing": "You are changing",
+    "choosing": "You are choosing",
+    "note": "Write a note",
+    "noteLabel": "What do you eat?",
+    "notePlaceholder": "For example: leftovers",
+    "notNeeded": "No meal needed"
+  },
+  "add": {
+    "title": "Add to my plan",
+    "day": "Which day?",
+    "confirm": "Add to my plan",
+    "replace": "Replace it",
+    "alreadyPlanned": "Already planned: {{name}}"
+  },
+  "create": {
+    "open": "Create my plan",
+    "title": "What do you feel like?",
+    "placeholder": "For example: quick dinners on weekdays, something with cheese, and pizza on Saturday.",
+    "wishes": "Wishes",
+    "days": "Which days?",
+    "noDay": "Choose at least one day",
+    "nothingToFill": "These days are already planned",
+    "dayCount_one": "{{count}} day",
+    "dayCount_other": "{{count}} days",
+    "mealCount_one": "{{count}} meal",
+    "mealCount_other": "{{count}} meals",
+    "between": "{{least}} to {{most}}",
+    "peopleUnknown": "Say who eats in your typical week",
+    "useStock": "Use up food at home",
+    "foodAndMore": "{{names}} and {{count}} more",
+    "submit": "Suggest my meals",
+    "waiting": "Choosing your meals…",
+    "waitingHint": "This can take a little while."
+  },
+  "wishes": {
+    "QUICK": "Under 30 min",
+    "BATCH_COOKING": "Batch cooking",
+    "LOW_BUDGET": "Low budget",
+    "LESS_MEAT": "Less meat",
+    "FAVORITES": "My favourites",
+    "NEW_RECIPES": "New recipes"
+  },
+  "suggested": {
+    "title": "Your meals are ready",
+    "subtitle": "{{range}}. Change any you like, then keep them.",
+    "back": "My choices",
+    "changeSeveral": "Change several at once",
+    "changePlaceholder": "For example: less soup",
+    "update": "Update",
+    "updating": "Updating…",
+    "keep": "Keep these meals",
+    "later": "Decide later",
+    "forget": "Discard these suggestions",
+    "nothingFound": "Nothing found",
+    "noRecipe": "No recipe fits your diets and utensils yet. Add recipes, or check your profile."
+  },
+  "resume": {
+    "text": "Your suggested meals are waiting.",
+    "open": "See them"
+  },
+  "reasons": {
+    "ALREADY_COOKED": "Cooked on {{day}}",
+    "USES_STOCK": "Uses food at home",
+    "FAVORITE": "Favourite",
+    "IN_SEASON": "In season"
+  },
+  "cookedSheet": {
+    "title": "Enjoy your meal!",
+    "confirm": "Mark as cooked",
+    "stock": "Take these out of your food at home:",
+    "history": "It goes into your cooking history."
+  }
+}

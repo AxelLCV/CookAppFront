@@ -1,55 +1,31 @@
-import { apiClient } from '@/config/client';
-import type { CreateRecipeInput, Recipe, RecipeDetail } from '../types/recipes';
+import { api, toQuery } from '@/config/client';
+import type { Page, Recipe, RecipeDetail, RecipeFilters, RecipeInput } from '../types/recipes';
+import type { ReviewsPage } from '../types/review';
 
-export async function createRecipe(data: CreateRecipeInput): Promise<Recipe> {
-  const response = await apiClient<{ result: Recipe }>('/recipes', {
-    method: 'POST',
-    body: JSON.stringify(data),
-  });
-  return response.result;
-}
+const PAGE_SIZE = 20;
 
-export type GetRecipesFilters = {
-  authorId?: string;
-  favoritedByMe?: boolean;
-  search?: string;
-  page?: number;
-  limit?: number;
+export const getRecipes = (filters: RecipeFilters, page = 1, limit = PAGE_SIZE) =>
+  api.get<Page<Recipe>>(`/recipes${toQuery({ ...filters, page, limit })}`);
+export const getRecipe = async (slug: string) => (await api.get<{ result: RecipeDetail }>(`/recipes/${slug}`)).result;
+
+export const createRecipe = async (data: RecipeInput) => (await api.post<{ result: { slug: string } }>('/recipes', data)).result;
+export const updateRecipe = (slug: string, data: Partial<RecipeInput>) => api.patch<unknown>(`/recipes/${slug}`, data);
+export const deleteRecipe = (slug: string) => api.delete<void>(`/recipes/${slug}`);
+
+export const setFavorite = (slug: string, isFavorite: boolean) =>
+  isFavorite ? api.put<unknown>(`/recipes/${slug}/favorite`) : api.delete<unknown>(`/recipes/${slug}/favorite`);
+
+export const getReviews = (slug: string) => api.get<ReviewsPage>(`/recipes/${slug}/reviews`);
+export const saveReview = (slug: string, data: { note: number; description: string }) => api.post<unknown>(`/recipes/${slug}/reviews`, data);
+export const deleteReview = (slug: string) => api.delete<void>(`/recipes/${slug}/reviews`);
+
+export type CookedEntry = {
+  id: number;
+  recipeName: string;
+  cookedAt: string;
+  portions: number | null;
+  recipe: { slug: string; images: string[]; translations: { name: string }[] } | null;
 };
-
-export type PaginatedRecipes = {
-  data: Recipe[];
-  meta: {
-    total: number;
-    page: number;
-    limit: number;
-    totalPages: number;
-  };
-};
-
-export async function getRecipes(filters?: GetRecipesFilters): Promise<PaginatedRecipes> {
-  const params = new URLSearchParams();
-  if (filters?.authorId) params.set('authorId', filters.authorId);
-  if (filters?.favoritedByMe) params.set('favoritedByMe', 'true');
-  if (filters?.search) params.set('search', filters.search);
-  if (filters?.page) params.set('page', String(filters.page));
-  if (filters?.limit) params.set('limit', String(filters.limit));
-  const query = params.toString();
-
-  return apiClient<PaginatedRecipes>(`/recipes${query ? `?${query}` : ''}`, {
-    method: 'GET',
-  });
-}
-
-export async function toggleFavorite(slug: string): Promise<{ isFavorited: boolean }> {
-  return apiClient<{ isFavorited: boolean }>(`/recipes/${slug}/favorite`, {
-    method: 'POST',
-  });
-}
-
-export async function getRecipe(slug: string): Promise<RecipeDetail> {
-  const response = await apiClient<{ result: RecipeDetail }>(`/recipes/${slug}`, {
-    method: 'GET',
-  });
-  return response.result;
-}
+export const getCooked = (page: number) => api.get<{ result: CookedEntry[]; meta: { page: number; totalPages: number } }>(`/me/cooked${toQuery({ page })}`);
+/** Cooked without having been planned. */
+export const addCooked = (slug: string, portions: number) => api.post<unknown>(`/recipes/${slug}/cooked`, { portions });

@@ -1,0 +1,53 @@
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row > .field {
+  flex: 1;
+}
+
+.field-label {
+  font-weight: 700;
+}
+
+.field-control {
+  width: 100%;
+  min-width: 0;
+  height: var(--control-md);
+  padding: 0 20px;
+  border: 2px solid var(--color-secondary);
+  border-radius: 26px;
+  background: var(--color-surface);
+}
+
+.field-control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* On a coloured background the field stands out by itself. */
+.on-colour .field-control {
+  border-color: transparent;
+}
+
+.field-area {
+  height: auto;
+  padding: 14px 20px;
+  border-radius: 24px;
+  line-height: 1.4;
+  resize: none;
+}
+
+.field-hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.field-error {
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}

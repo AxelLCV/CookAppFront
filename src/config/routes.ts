@@ -1,18 +1,36 @@
+/** Every address of the app. Those that take a value are functions. */
 export const ROUTES = {
-  HOME: '/',
+  WELCOME: '/',
   LOGIN: '/login',
   REGISTER: '/register',
+
+  SIGNUP_HOUSEHOLD: '/signup/household',
+  SIGNUP_PEOPLE: '/signup/people',
+  SIGNUP_DIETS: '/signup/diets',
+
+  PLAN: '/plan',
+  PLAN_NEW: '/plan/new',
+  PLAN_SUGGESTED: '/plan/suggested',
+
   RECIPES: '/recipes',
-  FAVORITES: '/favorites',
-  RECIPE_DETAIL: (slug: string) => `/recipes/${slug}`,
-  RECIPE_EDIT: (slug: string) => `/myRecipes/${slug}/edit`,
-  MY_RECIPES: '/myRecipes',
-  RECIPE_NEW: '/myRecipes/new',
-  KITCHEN: '/kitchen',
-  ADD_INGREDIENTS: '/kitchen/addIngredients',
-  SHOPPING_LIST: '/shoppingList',
-  ADD_ELEMENTS: '/shoppingList/addElements',
-  PLANNER: '/planner',
-  NEW_PROMPT: '/planner/newPrompt',
+  RECIPE_NEW: '/recipes/new',
+  RECIPE: (slug: string) => `/recipes/${slug}`,
+  RECIPE_EDIT: (slug: string) => `/recipes/${slug}/edit`,
+  RECIPE_COOK: (slug: string, options?: { dishId?: number; portions?: number }) => {
+    const params = new URLSearchParams();
+    if (options?.dishId) params.set('dish', String(options.dishId));
+    if (options?.portions) params.set('portions', String(options.portions));
+    return `/recipes/${slug}/cook${params.size > 0 ? `?${params}` : ''}`;
+  },
+
+  SHOPPING: '/shopping',
+  FOOD_AT_HOME: '/shopping/home',
+
   PROFILE: '/profile',
+  HOUSEHOLD: '/profile/household',
+  USTENSILS: '/profile/ustensils',
+  TYPICAL_WEEK: '/profile/typical-week',
+  DIETS: '/profile/diets',
+  HISTORY: '/profile/history',
+  ACCOUNT: '/profile/account',
 } as const;

@@ -1,0 +1,48 @@
+.cook {
+  flex: 1;
+  display: flex;
+  padding: calc(16px + var(--safe-top)) var(--space-5) calc(30px + var(--safe-bottom));
+  background: var(--color-secondary);
+}
+
+.cook-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.cook-name {
+  font-weight: 500;
+  text-align: right;
+}
+
+.cook h1 {
+  font-size: 2rem;
+}
+
+.cook p {
+  font-size: var(--text-lg);
+}
+
+.cook-timer {
+  flex: none;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 250px;
+  height: 250px;
+  margin: auto;
+  border: 12px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.cook-timer [role='timer'] {
+  font-family: var(--font-heading);
+  font-size: 3.25rem;
+  line-height: 1;
+  color: var(--color-primary);
+}

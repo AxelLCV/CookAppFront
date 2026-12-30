@@ -1,0 +1,33 @@
+.sheet {
+  width: 100%;
+  max-width: var(--page-width);
+  max-height: 88dvh;
+  margin: auto auto 0;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--radius-screen) var(--radius-screen) 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.sheet[open] {
+  animation: sheet-in 200ms ease-out;
+}
+
+.sheet::backdrop {
+  background: var(--color-overlay);
+}
+
+.sheet-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 20px calc(26px + var(--safe-bottom));
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(40%);
+  }
+}

@@ -1,0 +1,10 @@
+.recipe-facts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: pre;
+}
+
+.recipe-facts svg {
+  color: var(--color-primary);
+}

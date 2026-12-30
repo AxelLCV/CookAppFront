@@ -1,31 +1,26 @@
-import type { Preview } from '@storybook/react-vite'
+import type { Preview } from '@storybook/react-vite';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
-import { AuthProviderMock } from './mocks/AuthProviderMock';
+import '@fontsource/titan-one';
+import '@fontsource-variable/rubik';
 import '../src/i18n';
 import '../src/styles/variables.css';
-import '../src/styles/forms.css';
+import '../src/styles/base.css';
+import { queryClient } from '../src/config/queryClient';
 
 const preview: Preview = {
   decorators: [
     (Story) => (
-      <MemoryRouter initialEntries={['/']}>
-        <AuthProviderMock>
+      <MemoryRouter>
+        <QueryClientProvider client={queryClient}>
           <Story />
-        </AuthProviderMock>
+        </QueryClientProvider>
       </MemoryRouter>
     ),
   ],
-
   parameters: {
-    controls: {
-      matchers: {
-       color: /(background|color)$/i,
-       date: /Date$/i,
-      },
-    },
-    a11y: {
-      test: 'todo'
-    }
+    controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
+    a11y: { test: 'todo' },
   },
 };
 

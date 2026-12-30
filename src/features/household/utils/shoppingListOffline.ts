@@ -30,7 +30,7 @@ function writeJson(key: string, value: unknown): Promise<void> {
   return Preferences.set({ key, value: JSON.stringify(value) });
 }
 
-export function getCachedItems(householdId: string): Promise<ShoppingListItem[]> {
+function getCachedItems(householdId: string): Promise<ShoppingListItem[]> {
   return readJson(cacheKey(householdId), []);
 }
 
@@ -73,7 +73,6 @@ export async function loadShoppingList(
 
 export async function addItemOffline(
   householdId: string,
-  user: { id: string; username: string },
   data: AddShoppingListItemInput,
   displayName?: string
 ): Promise<ShoppingListItem> {
@@ -94,14 +93,12 @@ export async function addItemOffline(
       quantity: data.quantity ?? null,
       unitId: data.unitId ?? null,
       isChecked: false,
-      addedById: user.id,
       createdAt: new Date().toISOString(),
       ingredient:
         data.ingredientId && displayName
           ? { id: data.ingredientId, translations: [{ name: displayName }] }
           : null,
       unit: null,
-      addedBy: user,
     };
 
     const items = await getCachedItems(householdId);
@@ -173,11 +170,18 @@ export async function deleteItemOffline(householdId: string, itemId: number): Pr
 // negative ids used for items created offline are remapped to their real
 // server id as each "add" resolves, so later operations in the same batch
 // (a toggle or delete against that same item) target the right row.
-export async function syncShoppingList(householdId: string): Promise<ShoppingListItem[]> {
+// Asked twice at the same time, it only runs once: nothing is sent twice.
+const running = new Map<string, Promise<void>>();
+
+export function syncShoppingList(householdId: string): Promise<void> {
+  const sync = running.get(householdId) ?? replayQueue(householdId).finally(() => running.delete(householdId));
+  running.set(householdId, sync);
+  return sync;
+}
+
+async function replayQueue(householdId: string): Promise<void> {
   const queue = await getQueue(householdId);
-  if (queue.length === 0) {
-    return getCachedItems(householdId);
-  }
+  if (queue.length === 0) return;
 
   const idMap = new Map<number, number>();
   const remaining: QueuedOperation[] = [];
@@ -208,8 +212,7 @@ export async function syncShoppingList(householdId: string): Promise<ShoppingLis
     }
   }
 
-  await setQueue(householdId, remaining);
-
-  const { items } = await loadShoppingList(householdId);
-  return items;
+  // What was queued while this was running stays in line.
+  const added = (await getQueue(householdId)).slice(queue.length);
+  await setQueue(householdId, [...remaining, ...added]);
 }

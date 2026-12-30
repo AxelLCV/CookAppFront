@@ -1,0 +1,15 @@
+.progress-bars {
+  display: flex;
+  gap: 6px;
+}
+
+.progress-bars span {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+
+.progress-bars .progress-bar-done {
+  background: var(--color-primary);
+}

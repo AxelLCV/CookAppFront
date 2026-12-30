@@ -1,0 +1,28 @@
+.segmented {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.segmented button {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 23px;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.segmented-on-accent button {
+  background: rgb(255 255 255 / 0.55);
+}
+
+.segmented-on-white button {
+  background: var(--color-secondary-soft);
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}

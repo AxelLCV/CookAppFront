@@ -1,82 +1,85 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { AuthContext } from './AuthContext';
-import { login as apiLogin, register as apiRegister, getCurrentUser } from '../api/auth';
-import { saveToken, getToken, removeToken } from '../utils/token';
-import { saveCachedUser, getCachedUser, removeCachedUser } from '../utils/userCache';
+import { useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '@/config/client';
-import type { User, LoginCredentials, RegisterData } from '../types/auth';
+import { setLanguage } from '@/i18n';
+import * as authApi from '../api/auth';
+import type { AuthResponse, User } from '../types/auth';
+import { getToken, removeToken, saveToken } from '../utils/token';
+import { getCachedUser, removeCachedUser, saveCachedUser } from '../utils/userCache';
+import { AuthContext } from './AuthContext';
 
-type AuthProviderProps = {
-  children: ReactNode;
-};
+/** The app speaks the language of the account. */
+async function followLanguage({ languageId }: User) {
+  if (languageId === undefined) return;
+  try {
+    const language = (await authApi.getLanguages()).find((item) => item.id === languageId);
+    if (language) setLanguage(language.code);
+  } catch {
+    // Without the list, the app stays in the language of the phone.
+  }
+}
 
-export function AuthProvider({ children }: AuthProviderProps) {
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const queryClient = useQueryClient();
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const run = async () => {
-      const token = await getToken();
-      if (!token) {
-        setIsLoading(false);
-        return;
-      }
-
-      const cachedUser = await getCachedUser();
-      if (cachedUser) {
-        setUser(cachedUser);
-      }
-
-      try {
-        const freshUser = await getCurrentUser();
-        setUser(freshUser);
-        await saveCachedUser(freshUser);
-      } catch (err) {
-        // Only a real "token rejected" response logs the user out. Any other
-        // failure (most commonly: no network) keeps the cached session, so
-        // losing connectivity doesn't bounce the user back to the login page.
-        if (err instanceof ApiError && err.status === 401) {
-          await removeToken();
-          await removeCachedUser();
-          setUser(null);
-        }
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    run();
+  const show = useCallback(async (next: User) => {
+    await saveCachedUser(next);
+    await followLanguage(next);
+    setUser(next);
   }, []);
 
-  const login = async (credentials: LoginCredentials) => {
-    const response = await apiLogin(credentials);
-    await saveToken(response.token);
-    await saveCachedUser(response.user);
-    setUser(response.user);
-  };
-
-  const register = async (data: RegisterData) => {
-    const response = await apiRegister(data);
-    await saveToken(response.token);
-    await saveCachedUser(response.user);
-    setUser(response.user);
-  };
-
-  const logout = () => {
-    removeToken();
-    removeCachedUser();
+  const forget = useCallback(async () => {
+    await Promise.all([removeToken(), removeCachedUser()]);
     setUser(null);
+    queryClient.clear();
+  }, [queryClient]);
+
+  const refreshUser = useCallback(async () => {
+    await show(await authApi.getCurrentUser());
+  }, [show]);
+
+  useEffect(() => {
+    const restore = async () => {
+      if (!(await getToken())) return;
+      const cached = await getCachedUser();
+      if (cached) setUser(cached);
+      try {
+        await refreshUser();
+      } catch (error) {
+        // Only a rejected token signs the user out. Any other failure, most
+        // often no network, keeps the session.
+        if (error instanceof ApiError && error.status === 401) await forget();
+      }
+    };
+    restore().finally(() => setIsLoading(false));
+  }, [refreshUser, forget]);
+
+  const replaceSession = async ({ token, user: basic }: AuthResponse) => {
+    await saveToken(token);
+    // The full profile, or else what came with the token.
+    await show(await authApi.getCurrentUser().catch(() => basic));
+  };
+
+  const logout = async () => {
+    await authApi.logout().catch(() => {});
+    await forget();
   };
 
   return (
     <AuthContext.Provider
       value={{
         user,
-        isAuthenticated: !!user,
+        isAuthenticated: user !== null,
+        isAdmin: user?.roles?.includes('ADMIN') ?? false,
         isLoading,
-        login,
-        register,
+        login: async (credentials) => replaceSession(await authApi.login(credentials)),
+        register: async (data) => replaceSession(await authApi.register(data)),
         logout,
+        refreshUser,
+        replaceSession,
       }}
     >
       {children}

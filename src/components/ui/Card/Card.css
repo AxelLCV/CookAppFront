@@ -1,0 +1,15 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: var(--radius-card);
+}
+
+.card-accent {
+  background: var(--color-secondary);
+}
+
+.card-soft {
+  background: var(--color-secondary-soft);
+}

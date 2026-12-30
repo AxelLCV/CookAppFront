@@ -1,0 +1,32 @@
+.day-picker {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.day-picker-weekday {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.day-picker button {
+  height: 45px;
+  padding: 0;
+  border: 0;
+  border-radius: 23px;
+  background: var(--color-secondary-soft);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.day-picker button:disabled {
+  background: none;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.day-picker button[aria-pressed='true'] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}

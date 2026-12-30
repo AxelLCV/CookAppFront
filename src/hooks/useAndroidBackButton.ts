@@ -2,21 +2,19 @@ import { useEffect } from 'react';
 import { App } from '@capacitor/app';
 
 /**
- * Navigates back in browser history on the Android hardware/gesture back
- * button, or exits the app when there's nowhere left to go back to.
+ * The back button or gesture of Android closes an open panel first, then goes
+ * back one screen, and leaves the app when there is nowhere left to go.
  */
 export function useAndroidBackButton() {
   useEffect(() => {
-    const listenerPromise = App.addListener('backButton', ({ canGoBack }) => {
-      if (canGoBack) {
-        window.history.back();
-      } else {
-        App.exitApp();
-      }
+    const listener = App.addListener('backButton', ({ canGoBack }) => {
+      const panel = document.querySelector('dialog[open]');
+      if (panel) panel.dispatchEvent(new Event('cancel', { cancelable: true }));
+      else if (canGoBack) window.history.back();
+      else App.exitApp();
     });
-
     return () => {
-      listenerPromise.then((listener) => listener.remove());
+      listener.then((handle) => handle.remove());
     };
   }, []);
 }

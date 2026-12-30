@@ -1,20 +1,15 @@
-import { apiClient } from '@/config/client';
-import type { LoginCredentials, RegisterData, AuthResponse, User } from '../types/auth';
+import { api } from '@/config/client';
+import type { AuthResponse, Language, LoginCredentials, RegisterData, Session, UpdateProfileInput, User } from '../types/auth';
 
-export async function login(credentials: LoginCredentials): Promise<AuthResponse> {
-  return apiClient<AuthResponse>('/auth/login', {
-    method: 'POST',
-    body: JSON.stringify(credentials),
-  });
-}
+export const login = (credentials: LoginCredentials) => api.post<AuthResponse>('/auth/login', credentials);
+export const register = (data: RegisterData) => api.post<AuthResponse>('/auth/register', data);
+export const logout = () => api.post<void>('/auth/logout');
+export const getCurrentUser = () => api.get<User>('/auth');
+export const updateProfile = (data: UpdateProfileInput) => api.patch<unknown>('/auth', data);
+export const changePassword = (data: { currentPassword: string; newPassword: string }) => api.post<AuthResponse>('/auth/password', data);
+export const deleteAccount = (password: string) => api.delete<void>('/auth', { password });
 
-export async function register(data: RegisterData): Promise<AuthResponse> {
-  return apiClient<AuthResponse>('/auth/register', {
-    method: 'POST',
-    body: JSON.stringify(data),
-  });
-}
+export const getSessions = async () => (await api.get<{ result: Session[] }>('/auth/sessions')).result;
+export const endSession = (id: string) => api.delete<void>(`/auth/sessions/${id}`);
 
-export async function getCurrentUser(): Promise<User> {
-  return apiClient<User>('/auth');
-}
+export const getLanguages = async () => (await api.get<{ result: Language[] }>('/languages')).result;

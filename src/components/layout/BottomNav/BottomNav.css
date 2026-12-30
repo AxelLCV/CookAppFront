@@ -1,0 +1,31 @@
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-nav);
+  padding-bottom: var(--safe-bottom);
+  background: var(--color-surface);
+  border-top: 2px solid var(--color-line-strong);
+}
+
+.bottom-nav > div {
+  display: flex;
+}
+
+.bottom-nav a {
+  flex: 1;
+  min-width: 0;
+  height: var(--nav-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.bottom-nav a.active {
+  font-weight: 700;
+  color: var(--color-primary);
+}

@@ -1,1 +1,1 @@
-export { default } from './config';
+export { default, isTranslated, setLanguage } from './config';

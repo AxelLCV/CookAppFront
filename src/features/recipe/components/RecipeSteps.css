@@ -1,0 +1,16 @@
+.recipe-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.recipe-steps li {
+  display: flex;
+  gap: 14px;
+}
+
+.recipe-steps li > div {
+  padding-top: 6px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

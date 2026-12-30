@@ -14,15 +14,24 @@ App mobile React + TypeScript + Vite, packagée en app Android via Capacitor.
 - `npm run cap:open:android` — ouvre le projet Android dans Android Studio.
 - `npm run ota:publish` — build + publie une mise à jour OTA (voir `ota-server/`).
 
-## Développer une page ou un composant
+## Organisation du code
 
-Storybook est le socle pour développer un composant en isolation, sans avoir à naviguer dans toute l'app ni être connecté :
+- `src/styles/variables.css` — toutes les couleurs, tailles et polices. Changer une valeur ici change toute l'app.
+- `src/components/ui/` — les briques réutilisables (boutons, champs, lignes avec photo, calendrier, panneaux). Elles ne connaissent ni les recettes ni le planning.
+- `src/components/layout/` — `Screen`, le cadre de chaque écran, et la barre du bas.
+- `src/features/<sujet>/` — un dossier par sujet (`auth`, `household`, `planner`, `preferences`, `recipe`, `photo`) : appels à l'API, hooks et composants. Les autres dossiers passent par son `index.ts`.
+- `src/pages/` — un fichier par écran, qui assemble le reste. Les adresses sont dans `src/config/routes.ts`.
+- `src/i18n/locales/<langue>/` — les textes, un fichier par partie de l'app. Pour ajouter une langue, copier un dossier et le traduire.
+
+Les données viennent du serveur avec TanStack Query : après une modification, les écrans concernés se mettent à jour seuls.
+
+## Développer un composant
 
 ```
 npm run storybook
 ```
 
-Le décorateur global (`.storybook/preview.tsx`) fournit déjà un contexte d'auth mocké, un router (`MemoryRouter`) et l'i18n — les composants utilisant `useAuth()`, `useTranslation()`, `<Link>`/`useNavigate()` fonctionnent directement dans une story sans setup supplémentaire.
+`.storybook/preview.tsx` fournit déjà le routeur, les textes et le cache des données. Voir `src/components/ui/ui.stories.tsx` pour des exemples.
 
 ## Mises à jour OTA
 

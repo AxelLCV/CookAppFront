@@ -1,0 +1,21 @@
+.reminder-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-reminder);
+  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--space-5) 14px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.reminder-bar b {
+  font-size: var(--text-lg);
+}
+
+.reminder-bar-small {
+  font-size: var(--text-sm);
+}
+
+/* The bar is already below the clock and the camera of the phone. */
+.reminder-bar ~ * {
+  --safe-top: 0px;
+}

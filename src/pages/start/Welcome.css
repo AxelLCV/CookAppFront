@@ -1,0 +1,25 @@
+.welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: calc(48px + var(--safe-top)) var(--space-5) calc(28px + var(--safe-bottom));
+  background: var(--color-secondary);
+  text-align: center;
+}
+
+.welcome img {
+  width: min(300px, 80%);
+  margin-top: auto;
+}
+
+.welcome h1 {
+  max-width: 340px;
+}
+
+.welcome-actions {
+  width: 100%;
+  max-width: 420px;
+  margin-top: auto;
+}

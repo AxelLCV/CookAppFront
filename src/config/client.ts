@@ -3,25 +3,26 @@ import { getToken } from '@/features/auth/utils/token';
 const API_URL = import.meta.env.VITE_API_URL;
 
 if (!API_URL) {
-  throw new Error('VITE_API_URL n\'est pas définie dans les variables d\'environnement');
+  throw new Error('VITE_API_URL is missing from the environment variables');
 }
 
-// Thrown for a response the server actually sent back (4xx/5xx) — the
-// request reached the backend. `status` lets callers tell "token rejected"
-// (401) apart from any other failure.
+/**
+ * The server answered, with an error status. `code` is the server's own name
+ * for the problem, e.g. "EMAIL_EXIST": see i18n/locales for what each one says.
+ */
 export class ApiError extends Error {
   status: number;
+  code: string;
 
-  constructor(message: string, status: number) {
-    super(message);
+  constructor(status: number, code: string) {
+    super(code);
     this.name = 'ApiError';
     this.status = status;
+    this.code = code;
   }
 }
 
-// Thrown when the request never got a response at all (no connectivity,
-// DNS failure, etc.) — as opposed to ApiError, which means the server did
-// answer, just with an error status.
+/** The request never got an answer: no connection, server unreachable... */
 export class NetworkError extends Error {
   constructor() {
     super('Network request failed');
@@ -29,61 +30,61 @@ export class NetworkError extends Error {
   }
 }
 
-async function doFetch(url: string, options?: RequestInit): Promise<Response> {
+export const isApiError = (error: unknown, code: string): boolean => error instanceof ApiError && error.code === code;
+
+async function readErrorCode(response: Response): Promise<string> {
   try {
-    return await fetch(url, options);
+    const body = (await response.json()) as { error?: { code?: string } };
+    return body.error?.code ?? 'INTERNAL_ERROR';
+  } catch {
+    return 'INTERNAL_ERROR';
+  }
+}
+
+async function send<T>(endpoint: string, options: RequestInit): Promise<T> {
+  const token = await getToken();
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}${endpoint}`, {
+      credentials: 'include',
+      ...options,
+      headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers },
+    });
   } catch {
     throw new NetworkError();
   }
+  if (!response.ok) {
+    throw new ApiError(response.status, await readErrorCode(response));
+  }
+  return response.status === 204 ? (undefined as T) : response.json();
 }
 
-export async function apiClient<T>(
-  endpoint: string,
-  options?: RequestInit
-): Promise<T> {
-  const token = await getToken();
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
-  const response = await doFetch(`${API_URL}${endpoint}`, {
-    credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...options?.headers,
-    },
-    ...options,
+const request = (method: Method) => <T>(endpoint: string, body?: unknown) =>
+  send<T>(endpoint, {
+    method,
+    headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
 
-  if (!response.ok) {
-    const error = await response.text();
-    console.error(`[apiClient] ${options?.method ?? 'GET'} ${endpoint} -> ${response.status}`, error);
-    throw new ApiError(error || `Erreur API: ${response.status}`, response.status);
+export const api = {
+  get: request('GET'),
+  post: request('POST'),
+  put: request('PUT'),
+  patch: request('PATCH'),
+  delete: request('DELETE'),
+  // No Content-Type: the browser sets it itself, with the multipart boundary.
+  upload: <T>(endpoint: string, body: FormData) => send<T>(endpoint, { method: 'POST', body }),
+};
+
+/** "?a=1&b=2", leaving out what is empty. */
+export function toQuery(values: Record<string, string | number | boolean | string[] | undefined>): string {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(values)) {
+    if (value === undefined || value === '' || (Array.isArray(value) && value.length === 0)) continue;
+    params.set(key, String(value));
   }
-
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  return response.json();
-}
-
-// No 'Content-Type' header here: the browser must set it (with the multipart boundary) itself.
-export async function apiUpload<T>(endpoint: string, formData: FormData): Promise<T> {
-  const token = await getToken();
-
-  const response = await doFetch(`${API_URL}${endpoint}`, {
-    method: 'POST',
-    credentials: 'include',
-    headers: {
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-    body: formData,
-  });
-
-  if (!response.ok) {
-    const error = await response.text();
-    console.error(`[apiUpload] POST ${endpoint} -> ${response.status}`, error);
-    throw new ApiError(error || `Erreur API: ${response.status}`, response.status);
-  }
-
-  return response.json();
+  const query = params.toString();
+  return query && `?${query}`;
 }
