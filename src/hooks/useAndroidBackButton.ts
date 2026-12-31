@@ -8,7 +8,8 @@ import { App } from '@capacitor/app';
 export function useAndroidBackButton() {
   useEffect(() => {
     const listener = App.addListener('backButton', ({ canGoBack }) => {
-      const panel = document.querySelector('dialog[open]');
+      // The last one opened is on top of the others.
+      const panel = [...document.querySelectorAll('dialog[open]')].at(-1);
       if (panel) panel.dispatchEvent(new Event('cancel', { cancelable: true }));
       else if (canGoBack) window.history.back();
       else App.exitApp();

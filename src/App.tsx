@@ -6,7 +6,7 @@ import { HouseholdRoute } from '@/features/household';
 import { MealChangeLayout, PlanProvider } from '@/features/planner';
 import { useAndroidBackButton } from '@/hooks/useAndroidBackButton';
 import { CreatePlan, Plan, SuggestedPlan } from '@/pages/plan';
-import { Account, Diets, History, Household, Profile, TypicalWeek, Ustensils } from '@/pages/profile';
+import { Account, Catalogue, CatalogueTable, Diets, History, Household, Profile, TypicalWeek, Ustensils } from '@/pages/profile';
 import { Cook, EditRecipe, NewRecipe, Recipe, Recipes } from '@/pages/recipes';
 import { FoodAtHome, ShoppingList } from '@/pages/shopping';
 import { Login, Register, SignupDiets, SignupHousehold, SignupPeople, Welcome } from '@/pages/start';
@@ -63,6 +63,8 @@ const router = createBrowserRouter(
           <Route path={ROUTES.DIETS} element={<Diets />} />
           <Route path={ROUTES.HISTORY} element={<History />} />
           <Route path={ROUTES.ACCOUNT} element={<Account />} />
+          <Route path={ROUTES.CATALOGUE} element={<Catalogue />} />
+          <Route path={ROUTES.CATALOGUE_TABLE(':table')} element={<CatalogueTable />} />
         </Route>
       </Route>
 

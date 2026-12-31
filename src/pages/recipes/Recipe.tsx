@@ -103,6 +103,11 @@ function Detail({ recipe, back }: { recipe: RecipeDetail; back: { label: string;
         </Section>
       )}
       {recipe.ustensils.length > 0 && <Ustensils items={recipe.ustensils.map((item) => item.ustensil)} />}
+      {recipe.beverages.length > 0 && (
+        <Section title={t('beverages')}>
+          <div className="wrap">{recipe.beverages.map(({ beverage }) => <Tag key={beverage.id}>{nameOf(beverage)}</Tag>)}</div>
+        </Section>
+      )}
       <Section title={t('steps')}>
         <RecipeSteps steps={flattenSteps(recipe.steps, recipe.ingredients)} />
       </Section>

@@ -1,5 +1,6 @@
-import { nameOf } from '@/utils/names';
-import { slugify } from '@/utils/text';
+import { nameOf, type Named } from '@/utils/names';
+import type { Picked } from '@/features/catalogue';
+import { slugify, toNumber } from '@/utils/text';
 import type { Difficulty, RecipeDetail, RecipeInput, StepInput } from '../types/recipes';
 
 // The recipe as it is being typed: numbers stay text until it is saved.
@@ -18,8 +19,9 @@ export type RecipeDraft = {
   restTime: string;
   price: string;
   difficulty: Difficulty | null;
-  ustensilIds: number[];
-  tagIds: number[];
+  ustensils: Picked[];
+  beverages: Picked[];
+  tags: Picked[];
   isPortable: boolean;
   isPublished: boolean;
 };
@@ -39,19 +41,16 @@ export const emptyDraft = (): RecipeDraft => ({
   restTime: '',
   price: '',
   difficulty: null,
-  ustensilIds: [],
-  tagIds: [],
+  ustensils: [],
+  beverages: [],
+  tags: [],
   isPortable: false,
   isPublished: true,
 });
 
+const toPicked = (item: Named & { id: number }): Picked => ({ id: item.id, name: nameOf(item) });
 const textOf = (value: number | null) => (value === null ? '' : String(value));
 
-/** Accepts "1,5" as well as "1.5". Null for anything that isn't a number. */
-export function toNumber(text: string): number | null {
-  const value = Number(text.trim().replace(',', '.'));
-  return text.trim() === '' || !Number.isFinite(value) ? null : value;
-}
 const toMinutes = (text: string) => {
   const value = toNumber(text);
   return value === null ? null : Math.round(value);
@@ -86,8 +85,9 @@ export const toDraft = (recipe: RecipeDetail): RecipeDraft => ({
   restTime: textOf(recipe.restTime),
   price: textOf(recipe.price),
   difficulty: recipe.difficulty,
-  ustensilIds: recipe.ustensils.map((item) => item.ustensil.id),
-  tagIds: recipe.tags.map((item) => item.tag.id),
+  ustensils: recipe.ustensils.map((item) => toPicked(item.ustensil)),
+  beverages: recipe.beverages.map((item) => toPicked(item.beverage)),
+  tags: recipe.tags.map((item) => toPicked(item.tag)),
   isPortable: recipe.isPortable ?? false,
   isPublished: recipe.isPublished,
 });
@@ -129,6 +129,7 @@ export const toInput = (draft: RecipeDraft, slug: string, images: string[] = [])
     unitId: unitId!,
     quantity: toNumber(quantity)!,
   })),
-  ustensils: draft.ustensilIds.map((ustensilId) => ({ ustensilId })),
-  tags: draft.tagIds.map((tagId) => ({ tagId })),
+  ustensils: draft.ustensils.map(({ id }) => ({ ustensilId: id })),
+  beverages: draft.beverages.map(({ id }) => ({ beverageId: id })),
+  tags: draft.tags.map(({ id }) => ({ tagId: id })),
 });

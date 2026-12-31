@@ -5,3 +5,5 @@ export { TypicalWeek } from './TypicalWeek';
 export { Diets } from './Diets';
 export { History } from './History';
 export { Account } from './Account';
+export { Catalogue } from './Catalogue';
+export { CatalogueTable } from './CatalogueTable';

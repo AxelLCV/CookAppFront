@@ -1,4 +1,3 @@
-export * from './api/catalogue';
 export { addCooked, createRecipe, deleteRecipe, updateRecipe } from './api/recipes';
 export * from './hooks/useRecipes';
 export { useQuantity } from './hooks/useQuantity';

@@ -33,4 +33,7 @@ export const ROUTES = {
   DIETS: '/profile/diets',
   HISTORY: '/profile/history',
   ACCOUNT: '/profile/account',
+
+  CATALOGUE: '/profile/catalogue',
+  CATALOGUE_TABLE: (table: string) => `/profile/catalogue/${table}`,
 } as const;

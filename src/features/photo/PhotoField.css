@@ -5,3 +5,15 @@
   border-radius: 50%;
   background: none;
 }
+
+/* What to press when there is no photo yet. */
+.photo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border: 2px dashed var(--color-placeholder);
+  border-radius: 50%;
+  color: var(--color-primary);
+}

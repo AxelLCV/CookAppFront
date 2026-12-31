@@ -26,7 +26,7 @@ export function NewRecipe() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   // A long recipe isn't lost by leaving the screen.
-  const [draft, setDraft] = useSessionState<RecipeDraft>('new-recipe', emptyDraft());
+  const [draft, setDraft] = useSessionState<RecipeDraft>('recipe-draft', emptyDraft());
   const save = useMutation({
     mutationFn: createWithFreeSlug,
     onSuccess: ({ slug }) => {

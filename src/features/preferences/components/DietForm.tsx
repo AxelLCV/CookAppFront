@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, ChipGroup, Message, QueryView, SearchSelect, Section } from '@/components/ui';
-import { searchIngredients } from '@/features/recipe/api/catalogue';
+import { searchIngredients } from '@/features/catalogue';
 import { useErrorMessage } from '@/hooks/useErrorMessage';
 import { nameOf } from '@/utils/names';
 import { ALLERGENS, DIETS, usePreferences, useSavePreferences, type Preferences } from '../hooks/usePreferences';

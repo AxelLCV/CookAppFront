@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { normalize } from '@/utils/text';
 import { TextField } from '../Field/Field';
 import './SearchSelect.css';
 
@@ -18,20 +18,30 @@ type SearchSelectProps<T> = {
   /** Offered below the results: what to do with a text that isn't in the list. */
   onCreate?: (text: string) => void;
   createLabel?: (text: string) => string;
-  children?: ReactNode;
+  createHint?: string;
+  /** Doesn't offer to create a name that is already in the results. */
+  isCreateForNewOnly?: boolean;
+  /** Shows the whole list before anything is typed: for short lists. */
+  showsAll?: boolean;
+  /** Said when nothing matches. */
+  emptyLabel?: string;
 };
 
 const MIN_LENGTH = 2;
 
 /** Type a few letters, pick one of the results: ingredients, recipes, utensils... */
 export function SearchSelect<T>(props: SearchSelectProps<T>) {
-  const { label, hideLabel, placeholder, searchKey, search, getKey, getLabel, onSelect, onCreate, createLabel } = props;
+  const { label, hideLabel, placeholder, searchKey, search, getKey, getLabel, onSelect, onCreate, createLabel, createHint } = props;
+  const { isCreateForNewOnly = false, showsAll = false, emptyLabel } = props;
   const [text, setText] = useState('');
-  const query = useDebouncedValue(text.trim(), 250);
-  const { data: results = [] } = useQuery({
+  const [isOpen, setIsOpen] = useState(false);
+  const current = text.trim();
+  const query = useDebouncedValue(current, 250);
+  const minLength = showsAll ? 0 : MIN_LENGTH;
+  const { data: results, isFetching } = useQuery({
     queryKey: ['search', searchKey, query],
     queryFn: () => search(query),
-    enabled: query.length >= MIN_LENGTH,
+    enabled: isOpen && query.length >= minLength,
     retry: false,
   });
 
@@ -39,11 +49,15 @@ export function SearchSelect<T>(props: SearchSelectProps<T>) {
     action();
     setText('');
   };
-  const current = text.trim();
-  const shown = current.length >= MIN_LENGTH ? results.slice(0, 8) : [];
+  const isUpToDate = results !== undefined && !isFetching && query === current;
+  const shown = current.length >= minLength ? (results ?? []).slice(0, showsAll ? undefined : 8) : [];
+  const exact = isCreateForNewOnly ? results?.find((item) => normalize(getLabel(item)) === normalize(current)) : undefined;
+  // With isCreateForNewOnly, only once it is sure that the name is new.
+  const canCreate = Boolean(current && onCreate && (!isCreateForNewOnly || (isUpToDate && !exact) || (current.length < minLength)));
+  const isEmpty = Boolean(emptyLabel && current.length >= minLength && isUpToDate && shown.length === 0);
 
   return (
-    <div className="search-select">
+    <div className="search-select" onFocus={() => setIsOpen(true)} onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setIsOpen(false)}>
       <TextField
         label={label}
         hideLabel={hideLabel}
@@ -55,20 +69,24 @@ export function SearchSelect<T>(props: SearchSelectProps<T>) {
         onKeyDown={(event) => {
           if (event.key !== 'Enter') return;
           event.preventDefault();
-          if (current && onCreate) finish(() => onCreate(current));
+          if (exact && isUpToDate) finish(() => onSelect(exact));
+          else if (canCreate) finish(() => onCreate!(current));
         }}
       />
-      {current && (shown.length > 0 || onCreate) && (
-        <ul className="search-select-results">
+      {isOpen && (shown.length > 0 || isEmpty || canCreate) && (
+        // Pressing a result must not close the list before the press counts.
+        <ul className="search-select-results" onMouseDown={(event) => event.preventDefault()}>
           {shown.map((item) => (
             <li key={getKey(item)}>
               <button type="button" onClick={() => finish(() => onSelect(item))}>{getLabel(item)}</button>
             </li>
           ))}
-          {onCreate && (
+          {isEmpty && <li className="search-select-empty">{emptyLabel}</li>}
+          {canCreate && (
             <li>
-              <button type="button" className="search-select-create" onClick={() => finish(() => onCreate(current))}>
+              <button type="button" className="search-select-create" onClick={() => finish(() => onCreate!(current))}>
                 {createLabel?.(current) ?? current}
+                {createHint && <span className="search-select-hint">{createHint}</span>}
               </button>
             </li>
           )}

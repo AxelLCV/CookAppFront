@@ -25,5 +25,6 @@
   "VALIDATION_ERROR": "Une information n’est pas correcte. Vérifiez votre saisie.",
   "RESOURCE_NOT_FOUND": "Cet élément n’existe plus.",
   "RESOURCE_ALREADY_EXISTS": "Cet élément existe déjà.",
-  "TOO_MANY_REQUESTS": "Trop d’essais. Patientez un peu avant de réessayer."
+  "TOO_MANY_REQUESTS": "Trop d’essais. Patientez un peu avant de réessayer.",
+  "RESOURCE_IN_USE": "C’est encore utilisé quelque part : impossible de le supprimer."
 }

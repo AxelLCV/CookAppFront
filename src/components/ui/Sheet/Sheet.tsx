@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { XIcon } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { IconButton } from '../IconButton/IconButton';
@@ -7,7 +8,10 @@ import './Sheet.css';
 
 type SheetProps = { title: string; onClose: () => void; children: ReactNode };
 
-/** A panel that slides over the bottom of the screen. Mounted means open. */
+/**
+ * A panel that slides over the bottom of the screen. Mounted means open. It is
+ * placed outside the page, so that it can hold a form even when opened from one.
+ */
 export function Sheet({ title, onClose, children }: SheetProps) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDialogElement>(null);
@@ -18,7 +22,7 @@ export function Sheet({ title, onClose, children }: SheetProps) {
     return () => dialog?.close();
   }, []);
 
-  return (
+  return createPortal(
     <dialog
       ref={ref}
       className="sheet"
@@ -39,6 +43,7 @@ export function Sheet({ title, onClose, children }: SheetProps) {
         </div>
         {children}
       </div>
-    </dialog>
+    </dialog>,
+    document.body
   );
 }

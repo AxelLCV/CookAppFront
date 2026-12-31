@@ -1,0 +1,146 @@
+{
+  "title": "Catalogue",
+  "hint": "Ingrédients, boissons, ustensiles, étiquettes",
+  "intro": "Tout ce qui compose les recettes. Seuls les admins voient cette page.",
+  "groups": {
+    "inRecipes": "Dans les recettes",
+    "toSort": "Pour les classer",
+    "inPlan": "Dans le planning"
+  },
+  "search": "Chercher",
+  "show": "Afficher",
+  "unfinished": "Allergènes à vérifier",
+  "toCheck": "À vérifier",
+  "nothingFound": "Rien trouvé",
+  "adminOnly": "Réservé aux admins",
+  "createNamed": "Créer « {{name}} »",
+  "create": "Créer",
+  "createAndAdd": "Créer et ajouter",
+  "createAndChoose": "Créer et choisir",
+  "remove": "Retirer {{name}}",
+  "more": "Plus de détails",
+  "moreHint": "Allergènes, saison, nutrition, prix, photo",
+  "yes": "Oui",
+  "no": "Non",
+  "deleteTitle": "Supprimer {{name}} ?",
+  "deleteText": "Ce sera supprimé pour tout le monde. Ce qui est encore utilisé ne peut pas être supprimé.",
+  "problems": {
+    "required": "Ce champ est nécessaire.",
+    "number": "Ce nombre n’est pas correct."
+  },
+  "ingredients": {
+    "title": "Ingrédients",
+    "about": "Rayon, allergènes, saison, prix",
+    "new": "Nouvel ingrédient",
+    "edit": "Modifier l’ingrédient",
+    "add": "Ajouter un ingrédient"
+  },
+  "beverages": {
+    "title": "Boissons",
+    "about": "Vin, bière, cidre et plus",
+    "new": "Nouvelle boisson",
+    "edit": "Modifier la boisson",
+    "add": "Ajouter une boisson"
+  },
+  "ustensils": {
+    "title": "Ustensiles",
+    "about": "Ce qu’il faut pour cuisiner",
+    "new": "Nouvel ustensile",
+    "edit": "Modifier l’ustensile",
+    "add": "Ajouter un ustensile"
+  },
+  "tags": {
+    "title": "Étiquettes",
+    "about": "Pour décrire les recettes",
+    "new": "Nouvelle étiquette",
+    "edit": "Modifier l’étiquette",
+    "add": "Ajouter une étiquette"
+  },
+  "units": {
+    "title": "Unités",
+    "about": "Poids, volumes, pièces",
+    "new": "Nouvelle unité",
+    "edit": "Modifier l’unité",
+    "add": "Ajouter une unité"
+  },
+  "departments": {
+    "title": "Rayons",
+    "about": "Pour les ingrédients",
+    "new": "Nouveau rayon",
+    "edit": "Modifier le rayon",
+    "add": "Ajouter un rayon"
+  },
+  "beverageCategories": {
+    "title": "Types de boisson",
+    "about": "Pour les boissons",
+    "new": "Nouveau type de boisson",
+    "edit": "Modifier le type de boisson",
+    "add": "Ajouter un type de boisson"
+  },
+  "categories": {
+    "title": "Familles d’étiquettes",
+    "about": "Pour les étiquettes",
+    "new": "Nouvelle famille",
+    "edit": "Modifier la famille",
+    "add": "Ajouter une famille"
+  },
+  "mealTypes": {
+    "title": "Repas",
+    "about": "Déjeuner, dîner",
+    "new": "Nouveau repas",
+    "edit": "Modifier le repas",
+    "add": "Ajouter un repas"
+  },
+  "fields": {
+    "name": "Nom",
+    "departmentId": "Rayon",
+    "origin": "Nature",
+    "allergens": "Allergènes",
+    "allergensChecked": "J’ai vérifié les allergènes",
+    "containsPork": "Contient du porc",
+    "containsAlcohol": "Contient de l’alcool",
+    "seasonMonths": "De saison",
+    "unitIds": "Unités proposées en premier",
+    "averageWeight": "Une pièce",
+    "density": "1 ml pèse",
+    "calories": "Calories",
+    "protein": "Protéines",
+    "carbs": "Glucides",
+    "fat": "Lipides",
+    "price": "Prix",
+    "priceQuantity": "Pour",
+    "priceUnitId": "Unité du prix",
+    "image": "Photo",
+    "categoryId": "Type",
+    "country": "Pays",
+    "region": "Région",
+    "type": "Mesure",
+    "code": "Code court",
+    "position": "Place dans la journée"
+  },
+  "hints": {
+    "priceQuantity": "1 si rien n’est écrit.",
+    "seasonMonths": "Aucun mois : toute l’année.",
+    "unitIds": "La première choisie est proposée par défaut.",
+    "allergensChecked": "Même s’il n’y en a aucun.",
+    "calories": "Pour 100 g",
+    "protein": "Pour 100 g",
+    "carbs": "Pour 100 g",
+    "fat": "Pour 100 g",
+    "code": "Facultatif",
+    "position": "Le déjeuner est à 20, le dîner à 40."
+  },
+  "options": {
+    "origin": {
+      "PLANT": "Végétal",
+      "ANIMAL_PRODUCT": "Lait, œuf, miel",
+      "FISH": "Poisson",
+      "MEAT": "Viande"
+    },
+    "type": {
+      "WEIGHT": "Poids",
+      "VOLUME": "Volume",
+      "QUANTITY": "Nombre"
+    }
+  }
+}

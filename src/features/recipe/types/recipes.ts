@@ -65,6 +65,7 @@ export type RecipeDetail = Recipe & {
   steps: RecipeStep[];
   ingredients: IngredientLine[];
   ustensils: { ustensil: Named & { id: number } }[];
+  beverages: { beverage: Named & { id: number } }[];
   tags: { tag: Named & { id: number } }[];
 };
 
@@ -88,6 +89,7 @@ export type RecipeInput = {
   stage: StepInput[];
   ingredients: { id?: number; section?: string | null; ingredientId: number; unitId: number; quantity: number }[];
   ustensils: { ustensilId: number }[];
+  beverages: { beverageId: number }[];
   tags: { tagId: number }[];
 };
 

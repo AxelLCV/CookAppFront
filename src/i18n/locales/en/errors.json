@@ -25,5 +25,6 @@
   "VALIDATION_ERROR": "Something in the form isn’t right. Check what you typed.",
   "RESOURCE_NOT_FOUND": "This no longer exists.",
   "RESOURCE_ALREADY_EXISTS": "This already exists.",
-  "TOO_MANY_REQUESTS": "Too many tries. Wait a little and try again."
+  "TOO_MANY_REQUESTS": "Too many tries. Wait a little and try again.",
+  "RESOURCE_IN_USE": "It is still used somewhere, so it can’t be deleted."
 }

@@ -1,0 +1,146 @@
+{
+  "title": "Catalogue",
+  "hint": "Ingredients, drinks, utensils, tags",
+  "intro": "Everything recipes are made of. Only admins see this page.",
+  "groups": {
+    "inRecipes": "Used in recipes",
+    "toSort": "To sort them",
+    "inPlan": "In the plan"
+  },
+  "search": "Search",
+  "show": "Show",
+  "unfinished": "Allergens to check",
+  "toCheck": "To check",
+  "nothingFound": "Nothing found",
+  "adminOnly": "Admins only",
+  "createNamed": "Create “{{name}}”",
+  "create": "Create",
+  "createAndAdd": "Create and add",
+  "createAndChoose": "Create and choose it",
+  "remove": "Remove {{name}}",
+  "more": "More details",
+  "moreHint": "Allergens, season, nutrition, price, photo",
+  "yes": "Yes",
+  "no": "No",
+  "deleteTitle": "Delete {{name}}?",
+  "deleteText": "It will be gone for everyone. Something that is still used can’t be deleted.",
+  "problems": {
+    "required": "This is needed.",
+    "number": "This number isn’t right."
+  },
+  "ingredients": {
+    "title": "Ingredients",
+    "about": "Department, allergens, season, price",
+    "new": "New ingredient",
+    "edit": "Edit the ingredient",
+    "add": "Add an ingredient"
+  },
+  "beverages": {
+    "title": "Drinks",
+    "about": "Wine, beer, cider and more",
+    "new": "New drink",
+    "edit": "Edit the drink",
+    "add": "Add a drink"
+  },
+  "ustensils": {
+    "title": "Utensils",
+    "about": "What it takes to cook",
+    "new": "New utensil",
+    "edit": "Edit the utensil",
+    "add": "Add a utensil"
+  },
+  "tags": {
+    "title": "Tags",
+    "about": "To describe recipes",
+    "new": "New tag",
+    "edit": "Edit the tag",
+    "add": "Add a tag"
+  },
+  "units": {
+    "title": "Units",
+    "about": "Weights, volumes, pieces",
+    "new": "New unit",
+    "edit": "Edit the unit",
+    "add": "Add a unit"
+  },
+  "departments": {
+    "title": "Departments",
+    "about": "For ingredients",
+    "new": "New department",
+    "edit": "Edit the department",
+    "add": "Add a department"
+  },
+  "beverageCategories": {
+    "title": "Drink types",
+    "about": "For drinks",
+    "new": "New drink type",
+    "edit": "Edit the drink type",
+    "add": "Add a drink type"
+  },
+  "categories": {
+    "title": "Tag families",
+    "about": "For tags",
+    "new": "New tag family",
+    "edit": "Edit the tag family",
+    "add": "Add a tag family"
+  },
+  "mealTypes": {
+    "title": "Meals",
+    "about": "Lunch, dinner",
+    "new": "New meal",
+    "edit": "Edit the meal",
+    "add": "Add a meal"
+  },
+  "fields": {
+    "name": "Name",
+    "departmentId": "Department",
+    "origin": "Kind",
+    "allergens": "Allergens",
+    "allergensChecked": "I checked the allergens",
+    "containsPork": "Contains pork",
+    "containsAlcohol": "Contains alcohol",
+    "seasonMonths": "In season",
+    "unitIds": "Units to offer first",
+    "averageWeight": "One piece",
+    "density": "1 ml weighs",
+    "calories": "Calories",
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fat",
+    "price": "Price",
+    "priceQuantity": "For",
+    "priceUnitId": "Unit of the price",
+    "image": "Photo",
+    "categoryId": "Type",
+    "country": "Country",
+    "region": "Region",
+    "type": "Measures",
+    "code": "Short code",
+    "position": "Place in the day"
+  },
+  "hints": {
+    "priceQuantity": "1 if left empty.",
+    "seasonMonths": "None means all year.",
+    "unitIds": "The first one you choose is proposed by default.",
+    "allergensChecked": "Even if there are none.",
+    "calories": "For 100 g",
+    "protein": "For 100 g",
+    "carbs": "For 100 g",
+    "fat": "For 100 g",
+    "code": "Optional",
+    "position": "Lunch is 20, dinner is 40."
+  },
+  "options": {
+    "origin": {
+      "PLANT": "Plant",
+      "ANIMAL_PRODUCT": "Milk, egg, honey",
+      "FISH": "Fish",
+      "MEAT": "Meat"
+    },
+    "type": {
+      "WEIGHT": "Weight",
+      "VOLUME": "Volume",
+      "QUANTITY": "Number"
+    }
+  }
+}

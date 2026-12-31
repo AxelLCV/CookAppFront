@@ -10,3 +10,20 @@
 .chip[aria-pressed='true'] {
   background: var(--color-secondary);
 }
+
+.chip-add,
+.chip-removable {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.chip-add {
+  border: 2px dashed var(--color-primary);
+  color: var(--color-primary);
+}
+
+.chip-removable {
+  background: var(--color-secondary);
+}

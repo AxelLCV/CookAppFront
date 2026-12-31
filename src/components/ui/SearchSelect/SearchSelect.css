@@ -5,7 +5,8 @@
 
 .search-select-results {
   margin-top: var(--space-2);
-  overflow: hidden;
+  max-height: 320px;
+  overflow: hidden auto;
   border: 2px solid var(--color-line-strong);
   border-radius: 24px;
   background: var(--color-surface);
@@ -27,4 +28,16 @@
 .search-select-create {
   color: var(--color-primary);
   font-weight: 700;
+}
+
+.search-select-empty {
+  padding: 12px 20px;
+  color: var(--color-text-muted);
+}
+
+.search-select-hint {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
 }

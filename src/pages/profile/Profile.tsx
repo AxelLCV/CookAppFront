@@ -9,7 +9,7 @@ import { usePreferences } from '@/features/preferences';
 
 export function Profile() {
   const { t } = useTranslation('profile');
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
   const { currentHousehold } = useHousehold();
   const { data: ustensils } = useHouseholdUstensils();
   const { data: week } = useTypicalWeek();
@@ -41,6 +41,7 @@ export function Profile() {
         <ListRow to={ROUTES.DIETS} title={t('diets.title')} subtitle={diets?.length ? diets.join(', ') : t('diets.none')} />
         <ListRow to={ROUTES.HISTORY} title={t('history.title')} subtitle={t('history.hint')} />
         <ListRow to={ROUTES.ACCOUNT} title={t('account.title')} subtitle={t('account.hint')} />
+        {isAdmin && <ListRow to={ROUTES.CATALOGUE} title={t('catalogue:title')} subtitle={t('catalogue:hint')} />}
       </div>
     </Screen>
   );

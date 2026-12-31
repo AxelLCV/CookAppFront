@@ -4,14 +4,8 @@
 }
 
 .recipe-form-photo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 92px;
   height: 92px;
-  border: 2px dashed var(--color-placeholder);
-  border-radius: 50%;
-  color: var(--color-primary);
 }
 
 .recipe-form-times {
@@ -35,15 +29,19 @@
 
 .ingredient-line {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--control-sm);
+  grid-template-columns: minmax(0, 1fr) 72px 92px var(--control-sm);
   align-items: center;
-  gap: 6px 8px;
+  gap: 8px;
   padding-bottom: 12px;
   border-bottom: 2px solid var(--color-line);
 }
 
-.ingredient-line .row {
-  grid-column: 1 / -1;
+.ingredient-line b {
+  overflow-wrap: break-word;
+}
+
+.ingredient-line .field-control {
+  padding: 0 12px;
 }
 
 .step-line {

@@ -19,7 +19,8 @@ App mobile React + TypeScript + Vite, packagée en app Android via Capacitor.
 - `src/styles/variables.css` — toutes les couleurs, tailles et polices. Changer une valeur ici change toute l'app.
 - `src/components/ui/` — les briques réutilisables (boutons, champs, lignes avec photo, calendrier, panneaux). Elles ne connaissent ni les recettes ni le planning.
 - `src/components/layout/` — `Screen`, le cadre de chaque écran, et la barre du bas.
-- `src/features/<sujet>/` — un dossier par sujet (`auth`, `household`, `planner`, `preferences`, `recipe`, `photo`) : appels à l'API, hooks et composants. Les autres dossiers passent par son `index.ts`.
+- `src/features/<sujet>/` — un dossier par sujet (`auth`, `household`, `planner`, `preferences`, `recipe`, `catalogue`, `photo`) : appels à l'API, hooks et composants. Les autres dossiers passent par son `index.ts`.
+- `src/features/catalogue/tables.ts` — les tables dont les recettes sont faites (ingrédients, boissons, ustensiles...). Une seule fenêtre et une seule page les gèrent toutes : pour ajouter un champ ou une table, le décrire ici et le nommer dans `catalogue.json`.
 - `src/pages/` — un fichier par écran, qui assemble le reste. Les adresses sont dans `src/config/routes.ts`.
 - `src/i18n/locales/<langue>/` — les textes, un fichier par partie de l'app. Pour ajouter une langue, copier un dossier et le traduire.
 

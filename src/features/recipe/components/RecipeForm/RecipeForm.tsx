@@ -3,10 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '@phosphor-icons/react';
 import { Button, CheckRow, ChipGroup, Message, RoundPhoto, Section, Stepper, TextArea, TextField } from '@/components/ui';
 import { PhotoField } from '@/features/photo';
-import { useAllUstensils } from '@/features/household';
+import { CatalogueMultiPicker } from '@/features/catalogue';
 import { useErrorMessage } from '@/hooks/useErrorMessage';
-import { nameOf } from '@/utils/names';
-import { useTags } from '../../hooks/useRecipes';
 import { DIFFICULTIES } from '../../types/recipes';
 import { findProblems, type DraftProblem, type RecipeDraft } from '../../utils/recipeDraft';
 import { IngredientLines } from './IngredientLines';
@@ -25,8 +23,6 @@ type RecipeFormProps = {
 export function RecipeForm({ draft, onChange, onSave, busy, error }: RecipeFormProps) {
   const { t } = useTranslation('recipes');
   const errorMessage = useErrorMessage();
-  const { data: ustensils = [] } = useAllUstensils();
-  const { data: tags = [] } = useTags();
   // Nothing is pointed out before the first try, then each problem goes once solved.
   const [hasTried, setHasTried] = useState(false);
   const problems = findProblems(draft);
@@ -53,7 +49,7 @@ export function RecipeForm({ draft, onChange, onSave, busy, error }: RecipeFormP
     >
       <div className="row recipe-form-top">
         <PhotoField label={draft.image ? t('form.changePhoto') : t('form.addPhoto')} onChange={(image) => set({ image })}>
-          {draft.image ? <RoundPhoto src={draft.image} size={92} /> : <span className="recipe-form-photo"><PlusIcon size={28} weight="bold" /></span>}
+          {draft.image ? <RoundPhoto src={draft.image} size={92} /> : <span className="photo-empty recipe-form-photo"><PlusIcon size={28} weight="bold" /></span>}
         </PhotoField>
         <TextField label={t('form.name')} maxLength={200} error={problem('name')} value={draft.name} onChange={(event) => set({ name: event.target.value })} />
       </div>
@@ -71,6 +67,18 @@ export function RecipeForm({ draft, onChange, onSave, busy, error }: RecipeFormP
       <Section title={t('steps')}>
         <StepLines steps={draft.steps} onChange={(steps) => set({ steps })} />
         {problem('steps') && <Message tone="error">{problem('steps')}</Message>}
+      </Section>
+
+      <Section title={t('ustensils')}>
+        <CatalogueMultiPicker table="ustensils" selected={draft.ustensils} onChange={(ustensils) => set({ ustensils })} />
+      </Section>
+
+      <Section title={t('beverages')}>
+        <CatalogueMultiPicker table="beverages" selected={draft.beverages} onChange={(beverages) => set({ beverages })} />
+      </Section>
+
+      <Section title={t('form.tags')}>
+        <CatalogueMultiPicker table="tags" selected={draft.tags} onChange={(tags) => set({ tags })} />
       </Section>
 
       <details className="recipe-form-more">
@@ -96,28 +104,6 @@ export function RecipeForm({ draft, onChange, onSave, busy, error }: RecipeFormP
             />
           </div>
           <TextField label={t('form.price')} inputMode="decimal" value={draft.price} onChange={(event) => set({ price: event.target.value })} />
-          {ustensils.length > 0 && (
-            <div className="stack">
-              <b>{t('ustensils')}</b>
-              <ChipGroup
-                label={t('ustensils')}
-                options={ustensils.map((item) => ({ value: item.id, label: nameOf(item) }))}
-                selected={draft.ustensilIds}
-                onChange={(ustensilIds) => set({ ustensilIds })}
-              />
-            </div>
-          )}
-          {tags.length > 0 && (
-            <div className="stack">
-              <b>{t('form.tags')}</b>
-              <ChipGroup
-                label={t('form.tags')}
-                options={tags.map((item) => ({ value: item.id, label: nameOf(item) }))}
-                selected={draft.tagIds}
-                onChange={(tagIds) => set({ tagIds })}
-              />
-            </div>
-          )}
           <div>
             <CheckRow label={t('form.isPortable')} checked={draft.isPortable} onChange={(isPortable) => set({ isPortable })} />
             <CheckRow label={t('form.isPublished')} hint={t('form.isPublishedHint')} checked={draft.isPublished} onChange={(isPublished) => set({ isPublished })} />

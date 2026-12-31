@@ -1,6 +1,5 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as recipesApi from '../api/recipes';
-import { getDepartments, getTags, getUnits } from '../api/catalogue';
 import type { RecipeDetail, RecipeFilters } from '../types/recipes';
 
 export const useRecipeList = (filters: RecipeFilters, isEnabled = true) =>
@@ -13,11 +12,6 @@ export const useRecipeList = (filters: RecipeFilters, isEnabled = true) =>
   });
 
 export const useRecipe = (slug: string) => useQuery({ queryKey: ['recipe', slug], queryFn: () => recipesApi.getRecipe(slug) });
-
-// These lists hardly ever change.
-export const useUnits = () => useQuery({ queryKey: ['units'], queryFn: getUnits, staleTime: Infinity });
-export const useDepartments = () => useQuery({ queryKey: ['departments'], queryFn: getDepartments, staleTime: Infinity });
-export const useTags = () => useQuery({ queryKey: ['tags'], queryFn: getTags, staleTime: Infinity });
 
 export function useSetFavorite(slug: string) {
   const queryClient = useQueryClient();
