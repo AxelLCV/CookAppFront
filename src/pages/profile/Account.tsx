@@ -5,7 +5,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { Button, ConfirmSheet, ListRow, Message, QueryView, Section, SelectField, TextField } from '@/components/ui';
 import { Avatar, Screen } from '@/components/layout';
 import { ROUTES } from '@/config/routes';
-import { changePassword, deleteAccount, endSession, getLanguages, getSessions, updateProfile, useAuth } from '@/features/auth';
+import { changePassword, deleteAccount, endSession, getSessions, updateProfile, useAuth, useLanguages } from '@/features/auth';
 import { PhotoField } from '@/features/photo';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useErrorMessage } from '@/hooks/useErrorMessage';
@@ -19,7 +19,7 @@ export function Account() {
   const navigate = useNavigate();
   const { user, refreshUser, logout } = useAuth();
   const [form, setForm] = useState<Form | null>(null);
-  const { data: languages = [] } = useQuery({ queryKey: ['languages'], queryFn: getLanguages, staleTime: Infinity });
+  const { data: languages = [] } = useLanguages();
   const update = useMutation({
     mutationFn: async (change: Parameters<typeof updateProfile>[0]) => {
       await updateProfile(change);

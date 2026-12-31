@@ -9,7 +9,6 @@
   },
   "search": "Search",
   "show": "Show",
-  "unfinished": "Allergens to check",
   "toCheck": "To check",
   "nothingFound": "Nothing found",
   "adminOnly": "Admins only",
@@ -28,12 +27,14 @@
     "required": "This is needed.",
     "number": "This number isn’t right."
   },
+  "nameIn": "Name in {{language}}",
   "ingredients": {
     "title": "Ingredients",
     "about": "Department, allergens, season, price",
     "new": "New ingredient",
     "edit": "Edit the ingredient",
-    "add": "Add an ingredient"
+    "add": "Add an ingredient",
+    "unfinished": "Allergens to check"
   },
   "beverages": {
     "title": "Drinks",
@@ -84,6 +85,21 @@
     "edit": "Edit the tag family",
     "add": "Add a tag family"
   },
+  "countries": {
+    "title": "Countries",
+    "about": "Where drinks come from",
+    "new": "New country",
+    "edit": "Edit the country",
+    "add": "Add a country"
+  },
+  "regions": {
+    "title": "Regions",
+    "about": "Parts of a country, like Burgundy",
+    "new": "New region",
+    "edit": "Edit the region",
+    "add": "Add a region",
+    "unfinished": "Country missing"
+  },
   "mealTypes": {
     "title": "Meals",
     "about": "Lunch, dinner",
@@ -112,11 +128,11 @@
     "priceUnitId": "Unit of the price",
     "image": "Photo",
     "categoryId": "Type",
-    "country": "Country",
-    "region": "Region",
     "type": "Measures",
     "code": "Short code",
-    "position": "Place in the day"
+    "position": "Place in the day",
+    "countryId": "Country",
+    "regionId": "Region"
   },
   "hints": {
     "priceQuantity": "1 if left empty.",

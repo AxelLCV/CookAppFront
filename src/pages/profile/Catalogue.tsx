@@ -8,7 +8,7 @@ import type { TableName } from '@/features/catalogue';
 
 const GROUPS: [string, TableName[]][] = [
   ['inRecipes', ['ingredients', 'beverages', 'ustensils', 'tags', 'units']],
-  ['toSort', ['departments', 'beverageCategories', 'categories']],
+  ['toSort', ['departments', 'beverageCategories', 'countries', 'regions', 'categories']],
   ['inPlan', ['mealTypes']],
 ];
 

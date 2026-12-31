@@ -7,16 +7,27 @@ import { PhotoField } from '@/features/photo';
 import { nameOf } from '@/utils/names';
 import { useCatalogue } from '../api';
 import { useOptionLabel } from '../hooks/useOptionLabel';
-import type { Field, TableName } from '../tables';
+import { TABLES, type Field, type TableName } from '../tables';
 import { CatalogueSheet } from './CatalogueSheet';
 
-type CatalogueFieldProps = { table: TableName; field: Field; value: unknown; error?: string; onChange: (value: unknown) => void };
+type CatalogueFieldProps = {
+  table: TableName;
+  field: Field;
+  value: unknown;
+  /** What was chosen in the field that narrows this one. */
+  within?: number[];
+  error?: string;
+  onChange: (value: unknown) => void;
+};
+
+/** "French", in the language of the app. */
+const languageName = (code: string, shownIn: string) => new Intl.DisplayNames([shownIn], { type: 'language' }).of(code.slice(0, 2)) ?? code;
 
 /** One field of the window, whatever its kind. */
-export function CatalogueField({ table, field, value, error, onChange }: CatalogueFieldProps) {
+export function CatalogueField({ table, field, value, within, error, onChange }: CatalogueFieldProps) {
   const { t, i18n } = useTranslation('catalogue');
   const optionLabel = useOptionLabel();
-  const label = t(`fields.${field.key}`);
+  const label = field.language ? t('nameIn', { language: languageName(field.language.code, i18n.language) }) : t(`fields.${field.key}`);
   const hintKey = [`hints.${table}.${field.key}`, `hints.${field.key}`].find((key) => i18n.exists(`catalogue:${key}`));
   const hint = hintKey && t(hintKey);
 
@@ -49,7 +60,7 @@ export function CatalogueField({ table, field, value, error, onChange }: Catalog
     case 'link':
       return (
         <Group label={label} hint={hint} error={error}>
-          <LinkChips label={label} table={field.table} isMany={field.many ?? false} selected={value as number[]} onChange={onChange} />
+          <LinkChips label={label} table={field.table} isMany={field.many ?? false} within={field.within && within ? { [field.within]: within } : undefined} selected={value as number[]} onChange={onChange} />
         </Group>
       );
     case 'yesNo':
@@ -89,12 +100,22 @@ function Group({ label, hint, error, children }: { label: string; hint?: string;
   );
 }
 
-type LinkChipsProps = { label: string; table: TableName; isMany: boolean; selected: number[]; onChange: (ids: number[]) => void };
+type LinkChipsProps = {
+  label: string;
+  table: TableName;
+  isMany: boolean;
+  /** Only the items with the same answer to this field, e.g. the country. */
+  within?: Record<string, number[]>;
+  selected: number[]; onChange: (ids: number[]) => void;
+};
 
 /** The items of another table. A missing one is created in a window above, then chosen. */
-function LinkChips({ label, table, isMany, selected, onChange }: LinkChipsProps) {
+function LinkChips({ label, table, isMany, within, selected, onChange }: LinkChipsProps) {
   const { t } = useTranslation('catalogue');
-  const { data: items = [] } = useCatalogue(table);
+  const { data = [] } = useCatalogue(table);
+  const items = data.filter((item) =>
+    Object.entries(within ?? {}).every(([key, ids]) => ids.includes(TABLES[table].fields.find((field) => field.key === key)?.read?.(item) as number))
+  );
   const [isCreating, setIsCreating] = useState(false);
   return (
     <>
@@ -110,6 +131,7 @@ function LinkChips({ label, table, isMany, selected, onChange }: LinkChipsProps)
       {isCreating && (
         <CatalogueSheet
           table={table}
+          initial={within}
           submitLabel={t('createAndChoose')}
           onSaved={(item) => onChange(isMany ? [...selected, item.id] : [item.id])}
           onClose={() => setIsCreating(false)}

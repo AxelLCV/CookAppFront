@@ -34,7 +34,7 @@ export function CataloguePicker({ table, onSelect }: CataloguePickerProps) {
         createHint={t('adminOnly')}
       />
       {newName !== null && (
-        <CatalogueSheet table={table} name={newName} submitLabel={t('createAndAdd')} onSaved={onSelect} onClose={() => setNewName(null)} />
+        <CatalogueSheet table={table} initial={{ name: newName }} submitLabel={t('createAndAdd')} onSaved={onSelect} onClose={() => setNewName(null)} />
       )}
     </>
   );

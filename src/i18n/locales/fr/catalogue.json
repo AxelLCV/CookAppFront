@@ -9,7 +9,6 @@
   },
   "search": "Chercher",
   "show": "Afficher",
-  "unfinished": "Allergènes à vérifier",
   "toCheck": "À vérifier",
   "nothingFound": "Rien trouvé",
   "adminOnly": "Réservé aux admins",
@@ -28,12 +27,14 @@
     "required": "Ce champ est nécessaire.",
     "number": "Ce nombre n’est pas correct."
   },
+  "nameIn": "Nom en {{language}}",
   "ingredients": {
     "title": "Ingrédients",
     "about": "Rayon, allergènes, saison, prix",
     "new": "Nouvel ingrédient",
     "edit": "Modifier l’ingrédient",
-    "add": "Ajouter un ingrédient"
+    "add": "Ajouter un ingrédient",
+    "unfinished": "Allergènes à vérifier"
   },
   "beverages": {
     "title": "Boissons",
@@ -84,6 +85,21 @@
     "edit": "Modifier la famille",
     "add": "Ajouter une famille"
   },
+  "countries": {
+    "title": "Pays",
+    "about": "D’où viennent les boissons",
+    "new": "Nouveau pays",
+    "edit": "Modifier le pays",
+    "add": "Ajouter un pays"
+  },
+  "regions": {
+    "title": "Régions",
+    "about": "Comme la Bourgogne",
+    "new": "Nouvelle région",
+    "edit": "Modifier la région",
+    "add": "Ajouter une région",
+    "unfinished": "Pays manquant"
+  },
   "mealTypes": {
     "title": "Repas",
     "about": "Déjeuner, dîner",
@@ -112,11 +128,11 @@
     "priceUnitId": "Unité du prix",
     "image": "Photo",
     "categoryId": "Type",
-    "country": "Pays",
-    "region": "Région",
     "type": "Mesure",
     "code": "Code court",
-    "position": "Place dans la journée"
+    "position": "Place dans la journée",
+    "countryId": "Pays",
+    "regionId": "Région"
   },
   "hints": {
     "priceQuantity": "1 si rien n’est écrit.",

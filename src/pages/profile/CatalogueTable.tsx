@@ -39,20 +39,20 @@ function Items({ table }: { table: TableName }) {
   const summaryOf = useSummary(table);
   const [search, setSearch] = useState('');
   const [isUnfinishedOnly, setIsUnfinishedOnly] = useState(false);
-  const [open, setOpen] = useState<{ id?: number; name?: string } | null>(null);
+  const [open, setOpen] = useState<{ id?: number; initial?: { name: string } } | null>(null);
   const { isUnfinished } = TABLES[table];
 
   return (
     <Screen
       title={t(`${table}.title`)}
       back={{ to: ROUTES.CATALOGUE, label: t('title') }}
-      actions={<IconButton label={t(`${table}.new`)} variant="primary" onClick={() => setOpen({ name: search.trim() })}><PlusIcon size={24} weight="bold" /></IconButton>}
+      actions={<IconButton label={t(`${table}.new`)} variant="primary" onClick={() => setOpen({ initial: { name: search.trim() } })}><PlusIcon size={24} weight="bold" /></IconButton>}
       header={<TextField label={t('search')} hideLabel type="search" placeholder={t('search')} value={search} onChange={(event) => setSearch(event.target.value)} />}
     >
-      {isUnfinished && (
+      {isUnfinished && (isUnfinishedOnly || query.data?.some(isUnfinished)) && (
         <ChipGroup
           label={t('show')}
-          options={[{ value: 'unfinished', label: t('unfinished') }]}
+          options={[{ value: 'unfinished', label: t(`${table}.unfinished`) }]}
           selected={isUnfinishedOnly ? ['unfinished'] : []}
           onChange={(selected) => setIsUnfinishedOnly(selected.length > 0)}
         />

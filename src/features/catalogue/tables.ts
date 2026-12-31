@@ -1,4 +1,5 @@
 import { ALLERGENS } from '@/features/preferences/hooks/usePreferences';
+import type { Language } from '@/features/auth';
 import type { Named } from '@/utils/names';
 
 // Everything recipes are made of. One window and one screen show all of these
@@ -13,8 +14,11 @@ type FieldKind =
   /** Written with a comma or a point. `suffix` is shown after it. */
   | { type: 'number'; suffix?: string; min?: number; max?: number; isWhole?: boolean }
   | { type: 'choice'; options: readonly (string | number)[]; many?: boolean }
-  /** Something from another table, which can be created on the way. */
-  | { type: 'link'; table: TableName; many?: boolean }
+  /**
+   * Something from another table, which can be created on the way. `within` is
+   * the field that narrows the choice: only the regions of the chosen country.
+   */
+  | { type: 'link'; table: TableName; many?: boolean; within?: string }
   | { type: 'yesNo' }
   | { type: 'check' }
   | { type: 'photo' };
@@ -22,6 +26,8 @@ type FieldKind =
 export type Field = FieldKind & {
   /** Its name for the server. */
   key: string;
+  /** The name in this language, next to the one in the user's language. */
+  language?: Language;
   isRequired?: boolean;
   /** Under "More details". */
   isExtra?: boolean;
@@ -51,9 +57,8 @@ const photo: Field = { key: 'image', type: 'photo' };
 const category = (table: TableName): Field => ({
   key: 'categoryId', type: 'link', table, isRequired: true, read: (item) => (item.category as { id: number } | undefined)?.id,
 });
-const written = (key: 'country' | 'region'): Field => ({
-  key, type: 'text', maxLength: 100, isHalf: true, read: (item) => (item.translations[0] as Partial<Record<typeof key, string>> | undefined)?.[key],
-});
+const linked = (key: 'country' | 'region') => (item: CatalogueItem) => (item[key] as { id: number } | null | undefined)?.id;
+const country: Field = { key: 'countryId', type: 'link', table: 'countries', read: linked('country') };
 const per100g = (key: string, suffix: string, max: number): Field => ({ key, type: 'number', suffix, min: 0, max, isExtra: true, isHalf: true });
 const hasPrice = (values: Values) => Boolean(values.price);
 
@@ -66,7 +71,7 @@ const define = <T extends string>(tables: Record<T, Table>) => tables;
 
 export type TableName =
   | 'ingredients' | 'beverages' | 'ustensils' | 'tags' | 'units'
-  | 'departments' | 'beverageCategories' | 'categories'
+  | 'departments' | 'beverageCategories' | 'categories' | 'countries' | 'regions'
   | 'mealTypes';
 
 export const TABLES = define<TableName>({
@@ -97,7 +102,18 @@ export const TABLES = define<TableName>({
       { ...photo, isExtra: true },
     ],
   },
-  beverages: { path: '/beverages', summary: 'categoryId', isShort: true, fields: [name, category('beverageCategories'), written('country'), written('region'), photo] },
+  beverages: {
+    path: '/beverages',
+    summary: 'categoryId',
+    isShort: true,
+    fields: [
+      name,
+      category('beverageCategories'),
+      country,
+      { key: 'regionId', type: 'link', table: 'regions', within: 'countryId', read: linked('region') },
+      photo,
+    ],
+  },
   ustensils: { path: '/ustensils', isShort: true, fields: [name, photo] },
   tags: { path: '/tags', summary: 'categoryId', isShort: true, fields: [name, category('categories')] },
   units: {
@@ -113,7 +129,26 @@ export const TABLES = define<TableName>({
   departments: { path: '/departments', isShort: true, fields: [name] },
   beverageCategories: { path: '/beverage-categories', isShort: true, fields: [name] },
   categories: { path: '/categories', isShort: true, fields: [name] },
+  countries: { path: '/countries', isShort: true, fields: [name] },
+  regions: { path: '/regions', summary: 'countryId', isShort: true, isUnfinished: (item) => !item.country, fields: [name, { ...country, isRequired: true }] },
   mealTypes: { path: '/meal-types', isShort: true, fields: [name, { key: 'position', type: 'number', min: 0, max: 1000, isWhole: true, isRequired: true }] },
 });
+
+/** The fields of the window. A name can be given in every language of the app. */
+export const fieldsOf = (table: TableName, otherLanguages: Language[]): Field[] =>
+  TABLES[table].fields.flatMap((field) =>
+    field.key !== 'name'
+      ? [field]
+      : [
+          field,
+          ...otherLanguages.map((language): Field => ({
+            key: `name-${language.id}`,
+            language,
+            type: 'text',
+            maxLength: 200,
+            read: (item) => (item.translations as { name: string; languageId: number }[]).find(({ languageId }) => languageId === language.id)?.name,
+          })),
+        ]
+  );
 
 export const isTableName = (value: string | undefined): value is TableName => value !== undefined && value in TABLES;
