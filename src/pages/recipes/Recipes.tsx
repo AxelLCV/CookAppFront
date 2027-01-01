@@ -45,6 +45,8 @@ function RecipeBrowser({ searchKey }: { searchKey: string }) {
     difficulty: choices.difficulty,
     maxTime: choices.maxTime,
     isPortable: choices.isPortable,
+    // A sauce or a side is still found by its name.
+    isCompleteMeal: choices.isCompleteMeal || (isForMeal && !search) || undefined,
     inSeason: choices.isInSeason ? monthOf(today()) : undefined,
     suitableForMe: choices.isSuitable || isForMeal || undefined,
     makeableInHousehold: choices.isMakeable || isForMeal ? householdId : undefined,
@@ -97,7 +99,7 @@ function RecipeBrowser({ searchKey }: { searchKey: string }) {
 
 function InSeason() {
   const { t } = useTranslation('recipes');
-  const query = useRecipeList({ inSeason: monthOf(today()) });
+  const query = useRecipeList({ inSeason: monthOf(today()), isCompleteMeal: true });
   const recipes = query.data?.pages[0]?.data.slice(0, IN_SEASON_SHOWN) ?? [];
   if (query.isSuccess && recipes.length === 0) return null;
   return (

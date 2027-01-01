@@ -11,12 +11,18 @@ export const useRecipeList = (filters: RecipeFilters, isEnabled = true) =>
     enabled: isEnabled,
   });
 
-export const useRecipe = (slug: string) => useQuery({ queryKey: ['recipe', slug], queryFn: () => recipesApi.getRecipe(slug) });
+/** The quantities shown stay until those for the new number of portions are there. */
+export const useRecipe = (slug: string, portions?: number) =>
+  useQuery({
+    queryKey: ['recipe', slug, portions],
+    queryFn: () => recipesApi.getRecipe(slug, portions),
+    placeholderData: (previous, query) => (query?.queryKey[1] === slug ? previous : undefined),
+  });
 
 export function useSetFavorite(slug: string) {
   const queryClient = useQueryClient();
   const show = (isFavorited: boolean) =>
-    queryClient.setQueryData<RecipeDetail>(['recipe', slug], (recipe) => recipe && { ...recipe, isFavorited });
+    queryClient.setQueriesData<RecipeDetail>({ queryKey: ['recipe', slug] }, (recipe) => recipe && { ...recipe, isFavorited });
   return useMutation({
     mutationFn: (isFavorite: boolean) => recipesApi.setFavorite(slug, isFavorite),
     onMutate: show,

@@ -23,6 +23,8 @@ type SearchSelectProps<T> = {
   isCreateForNewOnly?: boolean;
   /** Shows the whole list before anything is typed: for short lists. */
   showsAll?: boolean;
+  /** Leaves out some of the results. */
+  isHidden?: (item: T) => boolean;
   /** Said when nothing matches. */
   emptyLabel?: string;
 };
@@ -32,7 +34,7 @@ const MIN_LENGTH = 2;
 /** Type a few letters, pick one of the results: ingredients, recipes, utensils... */
 export function SearchSelect<T>(props: SearchSelectProps<T>) {
   const { label, hideLabel, placeholder, searchKey, search, getKey, getLabel, onSelect, onCreate, createLabel, createHint } = props;
-  const { isCreateForNewOnly = false, showsAll = false, emptyLabel } = props;
+  const { isCreateForNewOnly = false, showsAll = false, isHidden, emptyLabel } = props;
   const [text, setText] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const current = text.trim();
@@ -50,7 +52,7 @@ export function SearchSelect<T>(props: SearchSelectProps<T>) {
     setText('');
   };
   const isUpToDate = results !== undefined && !isFetching && query === current;
-  const shown = current.length >= minLength ? (results ?? []).slice(0, showsAll ? undefined : 8) : [];
+  const shown = current.length >= minLength ? (results ?? []).filter((item) => !isHidden?.(item)).slice(0, showsAll ? undefined : 8) : [];
   const exact = isCreateForNewOnly ? results?.find((item) => normalize(getLabel(item)) === normalize(current)) : undefined;
   // With isCreateForNewOnly, only once it is sure that the name is new.
   const canCreate = Boolean(current && onCreate && (!isCreateForNewOnly || (isUpToDate && !exact) || (current.length < minLength)));

@@ -9,13 +9,14 @@ export type FilterChoices = {
   maxTime?: number;
   isInSeason?: boolean;
   isPortable?: boolean;
+  isCompleteMeal?: boolean;
   isSuitable?: boolean;
   isMakeable?: boolean;
   isAvailable?: boolean;
 };
 
 const TIMES = [15, 30, 60];
-const CHECKS = ['isInSeason', 'isSuitable', 'isMakeable', 'isAvailable', 'isPortable'] as const;
+const CHECKS = ['isCompleteMeal', 'isInSeason', 'isSuitable', 'isMakeable', 'isAvailable', 'isPortable'] as const;
 
 type RecipeFiltersSheetProps = { value: FilterChoices; onApply: (choices: FilterChoices) => void; onClose: () => void };
 

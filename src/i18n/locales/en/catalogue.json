@@ -15,6 +15,8 @@
   "createNamed": "Create “{{name}}”",
   "create": "Create",
   "createAndAdd": "Create and add",
+  "unitFor": "Unit for {{name}}",
+  "unitForHint": "From now on, this unit will be offered for this ingredient.",
   "createAndChoose": "Create and choose it",
   "remove": "Remove {{name}}",
   "more": "More details",

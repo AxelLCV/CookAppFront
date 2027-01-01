@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, ConfirmSheet, ListRow, QueryView, SearchSelect, Section, SelectField, TextField } from '@/components/ui';
+import { Button, ConfirmSheet, ListRow, QueryView, SearchSelect, Section, TextField } from '@/components/ui';
 import { ROUTES } from '@/config/routes';
 import { useStock, useStockActions } from '@/features/household';
-import { searchIngredients, useDepartments, useUnits } from '@/features/catalogue';
+import { IngredientUnitField, searchIngredients, useDepartments, useIngredientUnits } from '@/features/catalogue';
 import { useQuantity } from '@/features/recipe';
 import { groupBy } from '@/utils/groupBy';
 import { nameOf } from '@/utils/names';
@@ -71,11 +71,11 @@ export function FoodAtHome() {
 
 function FoodSheet({ food, onClose }: { food: Edited; onClose: () => void }) {
   const { t } = useTranslation('shopping');
-  const { data: units = [] } = useUnits();
+  const units = useIngredientUnits(food.ingredientId);
   const { save, remove } = useStockActions();
   const [text, setText] = useState(food.quantity);
   const [unitId, setUnitId] = useState(food.unitId);
-  const chosen = unitId ?? units.find((unit) => unit.code === 'g')?.id ?? units[0]?.id;
+  const chosen = unitId ?? units[0]?.id;
   const quantity = Number(text.replace(',', '.'));
 
   return (
@@ -90,7 +90,7 @@ function FoodSheet({ food, onClose }: { food: Edited; onClose: () => void }) {
     >
       <div className="row">
         <TextField label={t('quantity')} inputMode="decimal" value={text} onChange={(event) => setText(event.target.value)} />
-        <SelectField label={t('unit')} value={chosen ?? ''} options={units.map((unit) => ({ value: unit.id, label: nameOf(unit) }))} onChange={(event) => setUnitId(Number(event.target.value))} />
+        <IngredientUnitField ingredient={{ id: food.ingredientId, name: food.name }} label={t('unit')} value={unitId} onChange={setUnitId} />
       </div>
       {!food.isNew && <Button variant="plain" size="md" onClick={() => remove.mutate(food.ingredientId, { onSuccess: onClose })}>{t('usedUp')}</Button>}
     </ConfirmSheet>

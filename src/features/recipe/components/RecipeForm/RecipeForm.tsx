@@ -7,12 +7,14 @@ import { CatalogueMultiPicker } from '@/features/catalogue';
 import { useErrorMessage } from '@/hooks/useErrorMessage';
 import { DIFFICULTIES } from '../../types/recipes';
 import { findProblems, type DraftProblem, type RecipeDraft } from '../../utils/recipeDraft';
-import { IngredientLines } from './IngredientLines';
+import { LooseIngredients } from './LooseIngredients';
 import { StepLines } from './StepLines';
 import './RecipeForm.css';
 
 type RecipeFormProps = {
   draft: RecipeDraft;
+  /** The recipe being edited. */
+  recipeId?: number;
   onChange: (draft: RecipeDraft) => void;
   onSave: () => void;
   busy: boolean;
@@ -20,7 +22,7 @@ type RecipeFormProps = {
 };
 
 /** Creates and edits a recipe. Only the name and one step are required. */
-export function RecipeForm({ draft, onChange, onSave, busy, error }: RecipeFormProps) {
+export function RecipeForm({ draft, recipeId, onChange, onSave, busy, error }: RecipeFormProps) {
   const { t } = useTranslation('recipes');
   const errorMessage = useErrorMessage();
   // Nothing is pointed out before the first try, then each problem goes once solved.
@@ -59,15 +61,21 @@ export function RecipeForm({ draft, onChange, onSave, busy, error }: RecipeFormP
         <Stepper label={t('portions')} min={1} max={100} value={draft.portions} onChange={(portions) => set({ portions })} />
       </div>
 
-      <Section title={t('ingredients')}>
-        <IngredientLines lines={draft.ingredients} onChange={(ingredients) => set({ ingredients })} />
-        {problem('ingredients') && <Message tone="error">{problem('ingredients')}</Message>}
-      </Section>
+      <div>
+        <CheckRow label={t('form.isCompleteMeal')} hint={t('form.isCompleteMealHint')} checked={draft.isCompleteMeal} onChange={(isCompleteMeal) => set({ isCompleteMeal })} />
+        <CheckRow label={t('form.isMadeWhole')} hint={t('form.isMadeWholeHint')} checked={!draft.isDivisible} onChange={(isMadeWhole) => set({ isDivisible: !isMadeWhole })} />
+      </div>
 
       <Section title={t('steps')}>
-        <StepLines steps={draft.steps} onChange={(steps) => set({ steps })} />
-        {problem('steps') && <Message tone="error">{problem('steps')}</Message>}
+        <StepLines steps={draft.steps} portions={draft.portions} recipeId={recipeId} onChange={(steps) => set({ steps })} />
+        {(['steps', 'stepText', 'ingredients'] as const).map((name) => problem(name) && <Message key={name} tone="error">{problem(name)}</Message>)}
       </Section>
+
+      {draft.looseIngredients.length > 0 && (
+        <Section title={t('form.looseIngredients')}>
+          <LooseIngredients draft={draft} onChange={set} />
+        </Section>
+      )}
 
       <Section title={t('ustensils')}>
         <CatalogueMultiPicker table="ustensils" selected={draft.ustensils} onChange={(ustensils) => set({ ustensils })} />

@@ -1,6 +1,7 @@
 export { addCooked, createRecipe, deleteRecipe, updateRecipe } from './api/recipes';
 export * from './hooks/useRecipes';
 export { useQuantity } from './hooks/useQuantity';
+export { useAmounts } from './hooks/useAmounts';
 export { useTimers } from './hooks/useTimers';
 export { RecipeFacts, RecipeTimes } from './components/RecipeFacts';
 export { RecipeFiltersSheet, type FilterChoices } from './components/RecipeFiltersSheet';
@@ -10,6 +11,7 @@ export { RecipeReviews } from './components/RecipeReviews';
 export { RecipeRow } from './components/RecipeRow';
 export { RecipeSteps } from './components/RecipeSteps';
 export { flattenSteps, totalTime, type CookingStep } from './utils/recipe';
+export { portionStep } from './utils/portions';
 export { emptyDraft, toDraft, toInput } from './utils/recipeDraft';
 export type { RecipeDraft } from './utils/recipeDraft';
 export type * from './types/recipes';

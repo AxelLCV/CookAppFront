@@ -6,7 +6,7 @@ import { XIcon } from '@phosphor-icons/react';
 import { Button, ConfirmSheet, ProgressBars, QueryView } from '@/components/ui';
 import { ROUTES } from '@/config/routes';
 import { CookedSheet } from '@/features/planner';
-import { addCooked, flattenSteps, useQuantity, useRecipe, useTimers, type RecipeDetail } from '@/features/recipe';
+import { addCooked, flattenSteps, useAmounts, useRecipe, useTimers, type RecipeDetail } from '@/features/recipe';
 import { nameOf } from '@/utils/names';
 import './Cook.css';
 
@@ -36,24 +36,24 @@ const clock = (seconds: number) => {
 export function Cook() {
   const { slug = '' } = useParams();
   const [params] = useSearchParams();
-  const query = useRecipe(slug);
+  const query = useRecipe(slug, Number(params.get('portions')) || undefined);
   useAwakeScreen();
   return (
     <main className="cook on-colour">
       <div className="screen-width cook-content">
         <QueryView query={query}>
-          {(recipe) => <Steps recipe={recipe} portions={Number(params.get('portions')) || recipe.part} dishId={Number(params.get('dish')) || null} />}
+          {(recipe) => <Steps recipe={recipe} dishId={Number(params.get('dish')) || null} />}
         </QueryView>
       </div>
     </main>
   );
 }
 
-type StepsProps = { recipe: RecipeDetail; portions: number; dishId: number | null };
+type StepsProps = { recipe: RecipeDetail; dishId: number | null };
 
-function Steps({ recipe, portions, dishId }: StepsProps) {
+function Steps({ recipe, dishId }: StepsProps) {
   const { t } = useTranslation('recipes');
-  const quantity = useQuantity();
+  const amounts = useAmounts();
   const navigate = useNavigate();
   const [index, setIndex] = useState(0);
   const [isDone, setIsDone] = useState(false);
@@ -64,9 +64,9 @@ function Steps({ recipe, portions, dishId }: StepsProps) {
   if (!step) return null;
   const close = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate(ROUTES.RECIPE(recipe.slug), { replace: true }));
   const isLast = index === steps.length - 1;
-  const scale = portions / recipe.part;
-  // Steps that don't say what they use: everything is shown before starting.
-  const lines = step.ingredients.length > 0 ? step.ingredients : index === 0 ? recipe.ingredients : [];
+  // What no step says it uses is shown before starting.
+  const used = new Set(steps.flatMap((other) => other.ingredients.map((line) => line.id)));
+  const lines = index === 0 ? [...step.ingredients, ...recipe.ingredients.filter((line) => !used.has(line.id))] : step.ingredients;
 
   return (
     <>
@@ -79,7 +79,7 @@ function Steps({ recipe, portions, dishId }: StepsProps) {
         {step.recipeName && <b>{step.recipeName}</b>}
         <h1>{step.text}</h1>
         {lines.length > 0 && (
-          <p>{lines.map((line) => `${quantity(line.quantity, line.unit, scale)} ${nameOf(line.ingredient)}`.trim()).join(', ')}</p>
+          <p>{amounts(lines)}</p>
         )}
       </div>
       {step.timerSeconds && (
@@ -103,7 +103,7 @@ function Steps({ recipe, portions, dishId }: StepsProps) {
         (dishId !== null ? (
           <CookedSheet dishId={dishId} onDone={() => navigate(ROUTES.PLAN, { replace: true })} onClose={() => setIsDone(false)} />
         ) : (
-          <NotPlannedSheet slug={recipe.slug} portions={portions} onDone={close} onClose={() => setIsDone(false)} />
+          <NotPlannedSheet slug={recipe.slug} portions={recipe.portions} onDone={close} onClose={() => setIsDone(false)} />
         ))}
     </>
   );

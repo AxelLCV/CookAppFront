@@ -26,7 +26,7 @@ export function NewRecipe() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   // A long recipe isn't lost by leaving the screen.
-  const [draft, setDraft] = useSessionState<RecipeDraft>('recipe-draft', emptyDraft());
+  const [draft, setDraft] = useSessionState<RecipeDraft>('recipe-draft-2', emptyDraft());
   const save = useMutation({
     mutationFn: createWithFreeSlug,
     onSuccess: ({ slug }) => {
@@ -65,5 +65,5 @@ function EditForm({ recipe }: { recipe: RecipeDetail }) {
       navigate(ROUTES.RECIPE(recipe.slug), { replace: true });
     },
   });
-  return <RecipeForm draft={draft} onChange={setDraft} onSave={() => save.mutate()} busy={save.isPending} error={save.error} />;
+  return <RecipeForm draft={draft} recipeId={recipe.id} onChange={setDraft} onSave={() => save.mutate()} busy={save.isPending} error={save.error} />;
 }

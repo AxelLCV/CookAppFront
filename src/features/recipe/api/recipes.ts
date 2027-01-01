@@ -6,7 +6,9 @@ const PAGE_SIZE = 20;
 
 export const getRecipes = (filters: RecipeFilters, page = 1, limit = PAGE_SIZE) =>
   api.get<Page<Recipe>>(`/recipes${toQuery({ ...filters, page, limit })}`);
-export const getRecipe = async (slug: string) => (await api.get<{ result: RecipeDetail }>(`/recipes/${slug}`)).result;
+/** With the quantities for this many portions, or else for those of the recipe. */
+export const getRecipe = async (slug: string, portions?: number) =>
+  (await api.get<{ result: RecipeDetail }>(`/recipes/${slug}${toQuery({ portions })}`)).result;
 
 export const createRecipe = async (data: RecipeInput) => (await api.post<{ result: { slug: string } }>('/recipes', data)).result;
 export const updateRecipe = (slug: string, data: Partial<RecipeInput>) => api.patch<unknown>(`/recipes/${slug}`, data);

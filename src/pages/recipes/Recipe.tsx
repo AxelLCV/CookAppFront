@@ -9,23 +9,30 @@ import { useAuth } from '@/features/auth';
 import { useHouseholdUstensils } from '@/features/household';
 import { AddToPlanSheet, useMealChange, useMealText } from '@/features/planner';
 import {
-  deleteRecipe, flattenSteps, RecipeFacts, RecipeReviews, RecipeSteps, RecipeTimes, useQuantity, useRecipe, useSetFavorite, type RecipeDetail,
+  deleteRecipe, flattenSteps, portionStep, RecipeFacts, RecipeReviews, RecipeSteps, RecipeTimes, useQuantity, useRecipe, useSetFavorite, type RecipeDetail,
 } from '@/features/recipe';
 import { useErrorMessage } from '@/hooks/useErrorMessage';
 import { nameOf } from '@/utils/names';
 
 export function Recipe() {
   const { slug = '' } = useParams();
+  return <RecipePage key={slug} slug={slug} />;
+}
+
+function RecipePage({ slug }: { slug: string }) {
   const { t } = useTranslation('recipes');
   const navigate = useNavigate();
-  const query = useRecipe(slug);
+  const [portions, setPortions] = useState<number>();
+  const query = useRecipe(slug, portions);
   // Back to wherever the recipe was opened from: the list, the plan...
   const back = { label: t('common:back'), onClick: () => (window.history.state?.idx > 0 ? navigate(-1) : navigate(ROUTES.RECIPES)) };
-  if (query.data) return <Detail key={slug} recipe={query.data} back={back} />;
+  if (query.data) return <Detail recipe={query.data} portions={portions ?? query.data.part} setPortions={setPortions} back={back} />;
   return <Screen back={back}><QueryView query={query}>{() => null}</QueryView></Screen>;
 }
 
-function Detail({ recipe, back }: { recipe: RecipeDetail; back: { label: string; onClick: () => void } }) {
+type DetailProps = { recipe: RecipeDetail; portions: number; setPortions: (portions: number) => void; back: { label: string; onClick: () => void } };
+
+function Detail({ recipe, portions, setPortions, back }: DetailProps) {
   const { t } = useTranslation('recipes');
   const errorMessage = useErrorMessage();
   const quantity = useQuantity();
@@ -33,12 +40,11 @@ function Detail({ recipe, back }: { recipe: RecipeDetail; back: { label: string;
   const { target, chooseRecipe, isSaving, error } = useMealChange();
   const { mealOn } = useMealText();
   const setFavorite = useSetFavorite(recipe.slug);
-  const [portions, setPortions] = useState(recipe.part);
   const [open, setOpen] = useState<'plan' | 'delete' | null>(null);
 
   const isAuthor = recipe.authorId === user?.id;
   const { allergens, diets, dislikedIngredientIds, status } = recipe.suitability;
-  const disliked = recipe.ingredients.filter((line) => dislikedIngredientIds.includes(line.ingredientId)).map((line) => nameOf(line.ingredient));
+  const disliked = recipe.totals.filter((line) => dislikedIngredientIds.includes(line.ingredientId)).map((line) => nameOf(line.ingredient));
   const reasons = [
     ...allergens.map((value) => t(`profile:diets.allergens.${value}`)),
     ...diets.map((value) => t(`profile:diets.names.${value}`)),
@@ -60,6 +66,7 @@ function Detail({ recipe, back }: { recipe: RecipeDetail; back: { label: string;
         <span className="wrap">
           <RecipeFacts recipe={recipe} />
           <RecipeTimes recipe={recipe} />
+          {!recipe.isCompleteMeal && <span>{t('notCompleteMeal')}</span>}
         </span>
       }
       header={
@@ -80,25 +87,25 @@ function Detail({ recipe, back }: { recipe: RecipeDetail; back: { label: string;
       {status === 'UNSUITABLE' && <Message>{t('unsuitableBecause', { reasons: reasons.join(', ') })}</Message>}
       {description && <p>{description}</p>}
       <div className="row-between">
-        <h2>{t('portions')}</h2>
-        <Stepper label={t('portions')} min={1} max={100} value={portions} onChange={setPortions} />
+        <div>
+          <h2>{t('portions')}</h2>
+          {!recipe.isDivisible && <div className="muted">{t('madeWhole', { count: recipe.part })}</div>}
+        </div>
+        <Stepper label={t('portions')} min={portionStep(recipe)} max={1000} step={portionStep(recipe)} value={portions} onChange={setPortions} />
       </div>
-      {recipe.ingredients.length > 0 && (
+      {recipe.totals.length > 0 && (
         <Section title={t('ingredients')}>
           <div>
-            {recipe.ingredients.map((line, index) => (
-              <ListRow
-                key={line.id}
-                title={
-                  <>
-                    {line.section && line.section !== recipe.ingredients[index - 1]?.section && <b>{line.section}<br /></b>}
-                    {nameOf(line.ingredient)}
-                    {(line.note || line.isOptional) && <span className="muted"> {[line.note, line.isOptional && t('optional')].filter(Boolean).join(', ')}</span>}
-                  </>
-                }
-                detail={<b>{quantity(line.quantity, line.unit, portions / recipe.part)}</b>}
-              />
-            ))}
+            {recipe.totals.map(({ ingredientId, ingredient, amounts, notes, isOptional, substitutes }) => {
+              const details = [...notes, ...substitutes.map((other) => t('orSubstitute', { name: nameOf(other.ingredient) })), ...(isOptional ? [t('optional')] : [])];
+              return (
+                <ListRow
+                  key={ingredientId}
+                  title={<>{nameOf(ingredient)}{details.length > 0 && <span className="muted"> {details.join(', ')}</span>}</>}
+                  detail={<b>{amounts.map((amount) => quantity(amount.quantity, amount.unit)).join(' + ')}</b>}
+                />
+              );
+            })}
           </div>
         </Section>
       )}

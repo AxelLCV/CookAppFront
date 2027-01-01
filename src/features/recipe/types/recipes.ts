@@ -18,6 +18,10 @@ export type Recipe = RecipeSummary & {
   reviewCount: number;
   isPublished: boolean;
   isPortable: boolean | null;
+  /** Not a sauce, a side or a dessert: can be suggested as a meal. */
+  isCompleteMeal: boolean;
+  /** False when it can only be made whole, like a pie. */
+  isDivisible: boolean;
   authorId: string | null;
   author: { id: string; username: string } | null;
   isFavorited: boolean;
@@ -32,6 +36,15 @@ export type Recipe = RecipeSummary & {
   };
 };
 
+/** Without a quantity, as much as the ingredient it replaces. */
+export type Substitute = {
+  ingredientId: number;
+  quantity: number | null;
+  unitId: number | null;
+  ingredient: Named & { id: number };
+  unit: (Named & { id: number }) | null;
+};
+
 export type IngredientLine = {
   id?: number;
   section?: string | null;
@@ -42,6 +55,18 @@ export type IngredientLine = {
   isOptional?: boolean;
   ingredient: Named & { id: number };
   unit: Named & { id: number };
+  substitutes?: Substitute[];
+};
+
+/** One ingredient, added up over all the steps and the recipes inserted in them. */
+export type IngredientTotal = {
+  ingredientId: number;
+  ingredient: Named & { id: number };
+  /** Several when they can't be added up: 2 and 100 g. */
+  amounts: { unitId: number; unit: Named & { id: number }; quantity: number }[];
+  isOptional: boolean;
+  notes: string[];
+  substitutes: Pick<Substitute, 'ingredientId' | 'ingredient'>[];
 };
 
 export type RecipeStep =
@@ -56,12 +81,20 @@ export type RecipeStep =
   | {
       type: 'recipe';
       recipe: Named & { id: number; slug: string };
-      scale: number;
+      /** How many of its portions are made here. */
+      portions: number;
+      /** What its author wrote. Null: as many as the recipe around it. */
+      portionsWritten: number | null;
+      part: number;
+      isDivisible: boolean;
       ingredients: IngredientLine[];
       steps: RecipeStep[];
     };
 
 export type RecipeDetail = Recipe & {
+  /** The quantities are for this many: what was asked, or more if it can only be made whole. */
+  portions: number;
+  totals: IngredientTotal[];
   steps: RecipeStep[];
   ingredients: IngredientLine[];
   ustensils: { ustensil: Named & { id: number } }[];
@@ -69,9 +102,19 @@ export type RecipeDetail = Recipe & {
   tags: { tag: Named & { id: number } }[];
 };
 
+/** `ingredientLines` are places in the ingredients of the recipe, 0 being the first. */
 export type StepInput =
-  | { type: 'text'; text: string; id?: number; timerSeconds?: number | null }
-  | { type: 'recipe'; recipeId: number };
+  | { type: 'text'; text: string; id?: number; timerSeconds?: number | null; ingredientLines?: number[] }
+  | { type: 'recipe'; recipeId: number; portions: number };
+
+export type IngredientInput = {
+  id?: number;
+  section?: string | null;
+  ingredientId: number;
+  unitId: number;
+  quantity: number;
+  substitutes: { ingredientId: number; quantity: number | null; unitId: number | null }[];
+};
 
 export type RecipeInput = {
   name: string;
@@ -86,8 +129,10 @@ export type RecipeInput = {
   restTime: number | null;
   isPublished: boolean;
   isPortable: boolean | null;
+  isCompleteMeal: boolean;
+  isDivisible: boolean;
   stage: StepInput[];
-  ingredients: { id?: number; section?: string | null; ingredientId: number; unitId: number; quantity: number }[];
+  ingredients: IngredientInput[];
   ustensils: { ustensilId: number }[];
   beverages: { beverageId: number }[];
   tags: { tagId: number }[];
@@ -101,6 +146,7 @@ export type RecipeFilters = {
   maxTime?: number;
   inSeason?: number;
   isPortable?: boolean;
+  isCompleteMeal?: boolean;
   suitableForMe?: boolean;
   availableInHousehold?: string;
   makeableInHousehold?: string;
